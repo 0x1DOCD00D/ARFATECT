@@ -1,0 +1,2942 @@
+{
+  "candidates": [
+    {
+      "full_name": "twitter/the-algorithm",
+      "stars": 74140,
+      "size_kb": 8422,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Source code for the X Recommendation Algorithm",
+      "pushed_at": "2025-09-08"
+    },
+    {
+      "full_name": "scala/scala",
+      "stars": 14510,
+      "size_kb": 162936,
+      "default_branch": "2.13.x",
+      "topics": [
+        "functional-programming",
+        "jvm-languages",
+        "object-oriented-programming",
+        "scala",
+        "scala-compiler",
+        "scala-library",
+        "scala-programming-language"
+      ],
+      "description": "Scala 2 compiler and standard library. Scala 2 bugs at https://github.com/scala/bug; Scala 3 at https://github.com/scala/scala3",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "akka/akka-core",
+      "stars": 13297,
+      "size_kb": 284162,
+      "default_branch": "main",
+      "topics": [
+        "actor-model",
+        "akka",
+        "cloud-native",
+        "concurrency",
+        "distributed-actors",
+        "distributed-systems",
+        "high-performance",
+        "reactive",
+        "streaming"
+      ],
+      "description": "A platform to build and run apps that are elastic, agile, and resilient. SDK, libraries, and hosted environments.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "playframework/playframework",
+      "stars": 12628,
+      "size_kb": 117499,
+      "default_branch": "main",
+      "topics": [
+        "framework",
+        "hacktoberfest",
+        "java",
+        "jvm",
+        "play",
+        "playframework",
+        "reactive",
+        "restful",
+        "scala",
+        "web-framework",
+        "webapps"
+      ],
+      "description": "The Community Maintained High Velocity Web Framework For Java and Scala.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "rtyley/bfg-repo-cleaner",
+      "stars": 12236,
+      "size_kb": 1992,
+      "default_branch": "main",
+      "topics": [
+        "git"
+      ],
+      "description": "Removes large or troublesome blobs like git-filter-branch does, but faster. And written in Scala",
+      "pushed_at": "2025-01-19"
+    },
+    {
+      "full_name": "yahoo/CMAK",
+      "stars": 11907,
+      "size_kb": 4066,
+      "default_branch": "master",
+      "topics": [
+        "big-data",
+        "cluster-management",
+        "kafka",
+        "scala"
+      ],
+      "description": "CMAK is a tool for managing Apache Kafka clusters",
+      "pushed_at": "2023-08-02"
+    },
+    {
+      "full_name": "gitbucket/gitbucket",
+      "stars": 9433,
+      "size_kb": 43874,
+      "default_branch": "master",
+      "topics": [
+        "git",
+        "gitbucket",
+        "scala",
+        "scalatra"
+      ],
+      "description": "A Git platform powered by Scala with easy installation, high extensibility & GitHub API compatibility",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "delta-io/delta",
+      "stars": 9108,
+      "size_kb": 64696,
+      "default_branch": "master",
+      "topics": [
+        "acid",
+        "analytics",
+        "big-data",
+        "delta-lake",
+        "spark"
+      ],
+      "description": "An open-source storage framework that enables building a Lakehouse architecture with compute engines including Spark, PrestoDB, Flink, Trino, and Hive and APIs",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "twitter/finagle",
+      "stars": 8868,
+      "size_kb": 107151,
+      "default_branch": "develop",
+      "topics": [
+        "distributed-systems",
+        "finagle",
+        "http",
+        "http2",
+        "java",
+        "memcached",
+        "mysql",
+        "redis",
+        "rpc",
+        "scala",
+        "thrift",
+        "zipkin"
+      ],
+      "description": "A fault tolerant, protocol-agnostic RPC system",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "OpenXiangShan/XiangShan",
+      "stars": 7483,
+      "size_kb": 180356,
+      "default_branch": "kunminghu-v3",
+      "topics": [
+        "chisel",
+        "microarchitecture",
+        "risc-v"
+      ],
+      "description": "Open-source high-performance RISC-V processor",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "snowplow/snowplow",
+      "stars": 7054,
+      "size_kb": 26882,
+      "default_branch": "master",
+      "topics": [
+        "analytics",
+        "data",
+        "data-collection",
+        "data-pipeline",
+        "marketing-analytics",
+        "product-analytics",
+        "snowplow",
+        "snowplow-events",
+        "snowplow-pipeline"
+      ],
+      "description": "The leader in Customer Data Infrastructure",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "gatling/gatling",
+      "stars": 6974,
+      "size_kb": 77501,
+      "default_branch": "main",
+      "topics": [
+        "automation",
+        "cicd",
+        "gatling",
+        "java",
+        "javascript",
+        "kotlin",
+        "load-test",
+        "load-testing",
+        "load-tests",
+        "loadtest",
+        "loadtesting",
+        "loadtests",
+        "netty",
+        "performance-test",
+        "performance-test-gatling",
+        "performance-testing",
+        "performance-tests",
+        "scala",
+        "typescript"
+      ],
+      "description": "Modern Load Testing as Code",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "lhartikk/ArnoldC",
+      "stars": 6883,
+      "size_kb": 92,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Arnold Schwarzenegger based programming language",
+      "pushed_at": "2024-01-31"
+    },
+    {
+      "full_name": "apache/openwhisk",
+      "stars": 6807,
+      "size_kb": 70724,
+      "default_branch": "master",
+      "topics": [
+        "apache",
+        "cloud",
+        "docker",
+        "faas",
+        "functions",
+        "functions-as-a-service",
+        "kubernetes",
+        "openwhisk",
+        "serverless",
+        "serverless-architectures",
+        "serverless-functions"
+      ],
+      "description": "Apache OpenWhisk is an open source serverless cloud platform",
+      "pushed_at": "2026-11-13"
+    },
+    {
+      "full_name": "scala/scala3",
+      "stars": 6348,
+      "size_kb": 242091,
+      "default_branch": "main",
+      "topics": [
+        "compiler",
+        "dotty",
+        "epfl",
+        "scala",
+        "scala3"
+      ],
+      "description": "The Scala 3 compiler, also known as Dotty.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "fpinscala/fpinscala",
+      "stars": 5887,
+      "size_kb": 5754,
+      "default_branch": "second-edition",
+      "topics": [],
+      "description": "Code, exercises, answers, and hints to go along with the book \"Functional Programming in Scala\"",
+      "pushed_at": "2024-12-11"
+    },
+    {
+      "full_name": "typelevel/cats",
+      "stars": 5484,
+      "size_kb": 58833,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Lightweight, modular, and extensible library for functional programming.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "linkerd/linkerd",
+      "stars": 5300,
+      "size_kb": 19129,
+      "default_branch": "main",
+      "topics": [
+        "cloud-native",
+        "linkerd",
+        "service-discovery",
+        "service-mesh"
+      ],
+      "description": "Old repo for Linkerd 1.x. See the linkerd2 repo for Linkerd   2.x.",
+      "pushed_at": "2023-03-04"
+    },
+    {
+      "full_name": "microsoft/SynapseML",
+      "stars": 5264,
+      "size_kb": 190578,
+      "default_branch": "master",
+      "topics": [
+        "ai",
+        "apache-spark",
+        "azure",
+        "big-data",
+        "cognitive-services",
+        "data-science",
+        "databricks",
+        "deep-learning",
+        "http",
+        "lightgbm",
+        "machine-learning",
+        "microsoft",
+        "ml",
+        "model-deployment",
+        "onnx",
+        "opencv",
+        "pyspark",
+        "scala",
+        "spark",
+        "synapse"
+      ],
+      "description": "Simple and Distributed Machine Learning Python Library porting ML algorithms for Spark",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "sbt/sbt",
+      "stars": 4962,
+      "size_kb": 57588,
+      "default_branch": "develop",
+      "topics": [
+        "build-tool",
+        "sbt",
+        "scala",
+        "zinc"
+      ],
+      "description": "sbt, the interactive build tool",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "airbnb/aerosolve",
+      "stars": 4807,
+      "size_kb": 6893,
+      "default_branch": "master",
+      "topics": [],
+      "description": "A machine learning package built for humans.",
+      "pushed_at": "2026-12-03"
+    },
+    {
+      "full_name": "scala-native/scala-native",
+      "stars": 4723,
+      "size_kb": 32652,
+      "default_branch": "main",
+      "topics": [
+        "aot",
+        "compiler",
+        "llvm",
+        "native",
+        "scala",
+        "scala-native"
+      ],
+      "description": "Your favorite language gets closer to bare metal.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scala-js/scala-js",
+      "stars": 4712,
+      "size_kb": 33005,
+      "default_branch": "main",
+      "topics": [
+        "compiler",
+        "javascript-compiler",
+        "language",
+        "scala"
+      ],
+      "description": "Scala.js, the Scala to JavaScript compiler",
+      "pushed_at": "2026-12-09"
+    },
+    {
+      "full_name": "scalaz/scalaz",
+      "stars": 4670,
+      "size_kb": 102036,
+      "default_branch": "master",
+      "topics": [
+        "functional-programming",
+        "scala",
+        "scala-native",
+        "scalajs",
+        "scalaz"
+      ],
+      "description": "Principled Functional Programming in Scala",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "mesos/chronos",
+      "stars": 4368,
+      "size_kb": 7481,
+      "default_branch": "master",
+      "topics": [
+        "chronos",
+        "chronos-scheduler",
+        "cron",
+        "cron-jobs",
+        "crontab",
+        "fault-tolerance",
+        "job-scheduler",
+        "mesos",
+        "mesos-framework",
+        "mesosphere",
+        "scheduled-jobs"
+      ],
+      "description": "Fault tolerant job scheduler for Mesos which handles dependencies and ISO8601 based schedules",
+      "pushed_at": "2022-06-29"
+    },
+    {
+      "full_name": "chipsalliance/rocket-chip",
+      "stars": 3926,
+      "size_kb": 21869,
+      "default_branch": "master",
+      "topics": [
+        "chip-generator",
+        "chisel",
+        "riscv",
+        "rocket-chip",
+        "rtl",
+        "scala"
+      ],
+      "description": "Rocket Chip Generator",
+      "pushed_at": "2026-11-24"
+    },
+    {
+      "full_name": "joernio/joern",
+      "stars": 3721,
+      "size_kb": 172323,
+      "default_branch": "master",
+      "topics": [
+        "binary",
+        "c",
+        "code-analysis",
+        "code-browser",
+        "code-property-graph",
+        "controlflow",
+        "cpg",
+        "cpp",
+        "dataflow",
+        "fuzzy-parsing",
+        "ghidra",
+        "graph",
+        "java",
+        "javabytecode",
+        "javascript",
+        "llvm",
+        "query-language",
+        "scala",
+        "syntax-tree"
+      ],
+      "description": "Open-source code analysis platform for C/C++/Java/Binary/Javascript/Python/Kotlin based on code property graphs. Discord https://discord.gg/vv4MH284Hc",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "awslabs/deequ",
+      "stars": 3668,
+      "size_kb": 73774,
+      "default_branch": "master",
+      "topics": [
+        "dataquality",
+        "scala",
+        "spark",
+        "unit-testing"
+      ],
+      "description": "Deequ is a library built on top of Apache Spark for defining \"unit tests for data\", which measure data quality in large datasets.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "Netflix/atlas",
+      "stars": 3588,
+      "size_kb": 163652,
+      "default_branch": "main",
+      "topics": [],
+      "description": "In-memory dimensional time series database.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "twitter/scalding",
+      "stars": 3520,
+      "size_kb": 19978,
+      "default_branch": "develop",
+      "topics": [],
+      "description": "A Scala API for Cascading",
+      "pushed_at": "2023-05-28"
+    },
+    {
+      "full_name": "lw-lin/CoolplaySpark",
+      "stars": 3471,
+      "size_kb": 10001,
+      "default_branch": "master",
+      "topics": [
+        "apache-spark",
+        "spark",
+        "spark-streaming",
+        "sparkcore",
+        "structured-streaming"
+      ],
+      "description": "\u9177\u73a9 Spark: Spark \u6e90\u4ee3\u7801\u89e3\u6790\u3001Spark \u7c7b\u5e93\u7b49",
+      "pushed_at": "2022-05-18"
+    },
+    {
+      "full_name": "scalanlp/breeze",
+      "stars": 3469,
+      "size_kb": 27397,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Breeze is/was a numerical processing library for Scala.",
+      "pushed_at": "2025-10-04"
+    },
+    {
+      "full_name": "milessabin/shapeless",
+      "stars": 3402,
+      "size_kb": 7651,
+      "default_branch": "main",
+      "topics": [
+        "fp",
+        "functional-programming",
+        "generic-programming",
+        "scala",
+        "typelevel"
+      ],
+      "description": "Generic programming for Scala",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "xxf098/shadowsocksr-v2ray-trojan-android",
+      "stars": 3148,
+      "size_kb": 94167,
+      "default_branch": "xxf098/master",
+      "topics": [
+        "android",
+        "scala",
+        "shadowsocksr",
+        "ssr",
+        "trojan",
+        "v2ray",
+        "vmess"
+      ],
+      "description": "A simple client for Android",
+      "pushed_at": "2024-02-25"
+    },
+    {
+      "full_name": "NotProtonNot/NotProton",
+      "stars": 3050,
+      "size_kb": 60704,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Steam Play for macOS",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "softwaremill/elasticmq",
+      "stars": 2971,
+      "size_kb": 5174,
+      "default_branch": "master",
+      "topics": [
+        "amazon-sqs",
+        "aws",
+        "aws-sqs",
+        "elasticmq",
+        "messaging",
+        "scala",
+        "sqs-interface"
+      ],
+      "description": "In-memory message queue with an Amazon SQS-compatible interface. Runs stand-alone or embedded.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "spark-jobserver/spark-jobserver",
+      "stars": 2833,
+      "size_kb": 4896,
+      "default_branch": "master",
+      "topics": [
+        "rest-api",
+        "scala",
+        "spark",
+        "spark-jobserver"
+      ],
+      "description": "REST job server for Apache Spark",
+      "pushed_at": "2026-03-03"
+    },
+    {
+      "full_name": "aditya-grover/node2vec",
+      "stars": 2740,
+      "size_kb": 52,
+      "default_branch": "master",
+      "topics": [],
+      "description": "",
+      "pushed_at": "2022-07-21"
+    },
+    {
+      "full_name": "twitter/util",
+      "stars": 2716,
+      "size_kb": 31533,
+      "default_branch": "develop",
+      "topics": [
+        "finagle",
+        "scala",
+        "utility"
+      ],
+      "description": "Wonderful reusable code from Twitter",
+      "pushed_at": "2025-12-08"
+    },
+    {
+      "full_name": "slick/slick",
+      "stars": 2667,
+      "size_kb": 152554,
+      "default_branch": "main",
+      "topics": [
+        "database",
+        "scala",
+        "sql"
+      ],
+      "description": "Slick (Scala Language Integrated Connection Kit) is a modern database query and access library for Scala",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scalatra/scalatra",
+      "stars": 2649,
+      "size_kb": 8419,
+      "default_branch": "main",
+      "topics": [
+        "atmosphere",
+        "jetty",
+        "json",
+        "scala",
+        "scalate",
+        "sinatra",
+        "swagger",
+        "web-framework"
+      ],
+      "description": "Tiny Scala high-performance, async web framework, inspired by Sinatra",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "scala-exercises/scala-exercises",
+      "stars": 2649,
+      "size_kb": 16743,
+      "default_branch": "main",
+      "topics": [
+        "cats",
+        "functional-programming",
+        "learning",
+        "postgresql",
+        "scala",
+        "shapeless"
+      ],
+      "description": "The easy way to learn Scala.",
+      "pushed_at": "2025-09-23"
+    },
+    {
+      "full_name": "spotify/scio",
+      "stars": 2634,
+      "size_kb": 112510,
+      "default_branch": "main",
+      "topics": [
+        "batch",
+        "beam",
+        "bigquery",
+        "data",
+        "dataflow",
+        "google-cloud",
+        "ml",
+        "scala",
+        "scio",
+        "streaming"
+      ],
+      "description": "A Scala API for Apache Beam and Google Cloud Dataflow.",
+      "pushed_at": "2026-12-09"
+    },
+    {
+      "full_name": "http4s/http4s",
+      "stars": 2628,
+      "size_kb": 103955,
+      "default_branch": "series/0.23",
+      "topics": [
+        "cats",
+        "fs2",
+        "http",
+        "http-client",
+        "http-server",
+        "scala",
+        "typelevel"
+      ],
+      "description": "A minimal, idiomatic Scala interface for HTTP",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "lagom/lagom",
+      "stars": 2627,
+      "size_kb": 15204,
+      "default_branch": "main",
+      "topics": [
+        "akka",
+        "distributed-systems",
+        "hacktoberfest",
+        "java",
+        "lagom",
+        "microservices",
+        "play",
+        "playframework",
+        "reactive",
+        "scala"
+      ],
+      "description": "Reactive Microservices for the JVM",
+      "pushed_at": "2023-08-14"
+    },
+    {
+      "full_name": "circe/circe",
+      "stars": 2541,
+      "size_kb": 13156,
+      "default_branch": "series/0.14.x",
+      "topics": [
+        "generic-derivation",
+        "json",
+        "scala"
+      ],
+      "description": "Yet another JSON library for Scala",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "ucb-bar/chipyard",
+      "stars": 2508,
+      "size_kb": 66171,
+      "default_branch": "main",
+      "topics": [
+        "accelerators",
+        "boom",
+        "chip-generator",
+        "chipyard",
+        "chisel",
+        "firesim",
+        "hwacha",
+        "out-of-order",
+        "peripherals",
+        "risc-v",
+        "riscv",
+        "rocket",
+        "rocket-chip",
+        "rtl",
+        "soc",
+        "superscalar"
+      ],
+      "description": "An Agile RISC-V SoC Design Framework with in-order cores, out-of-order cores, accelerators, and more",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "geekyouth/SZT-bigdata",
+      "stars": 2469,
+      "size_kb": 44145,
+      "default_branch": "master",
+      "topics": [
+        "cdh6",
+        "clickhouse",
+        "docker",
+        "elasticsearch",
+        "flink",
+        "hadoop",
+        "hbase",
+        "hive",
+        "kafka",
+        "kibana",
+        "kylin",
+        "mongodb",
+        "mysql",
+        "phoenix",
+        "redis",
+        "scala",
+        "spark",
+        "springboot",
+        "szt-bigdata",
+        "zookeeper"
+      ],
+      "description": "\u6df1\u5733\u5730\u94c1\u5927\u6570\u636e\u5ba2\u6d41\u5206\u6790\u7cfb\u7edf\ud83d\ude87\ud83d\ude84\ud83c\udf1f",
+      "pushed_at": "2026-05-12"
+    },
+    {
+      "full_name": "metarank/metarank",
+      "stars": 2467,
+      "size_kb": 25456,
+      "default_branch": "master",
+      "topics": [
+        "automl",
+        "data-engineering",
+        "data-science",
+        "deep-learning",
+        "feature-engineering",
+        "feature-extraction",
+        "kubernetes",
+        "machine-learning",
+        "neural-networks",
+        "personalization",
+        "ranking",
+        "scala",
+        "search"
+      ],
+      "description": "A low code Machine Learning personalized ranking service for articles, listings, search results, recommendations that boosts user engagement. A friendly Learn-to-Rank engine",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "typelevel/fs2",
+      "stars": 2459,
+      "size_kb": 21359,
+      "default_branch": "main",
+      "topics": [
+        "fp",
+        "functional-programming",
+        "scala",
+        "stream",
+        "streaming-computation"
+      ],
+      "description": "Compositional, streaming I/O library for Scala",
+      "pushed_at": "2026-12-07"
+    },
+    {
+      "full_name": "apache/kyuubi",
+      "stars": 2383,
+      "size_kb": 70124,
+      "default_branch": "master",
+      "topics": [
+        "data-lake",
+        "hacktoberfest",
+        "hadoop",
+        "hive",
+        "jdbc",
+        "kubernetes",
+        "spark",
+        "spark-sql",
+        "sql",
+        "thrift"
+      ],
+      "description": "Apache Kyuubi is a distributed and multi-tenant gateway to provide serverless SQL on data warehouses and lakehouses.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "riscv-boom/riscv-boom",
+      "stars": 2305,
+      "size_kb": 13517,
+      "default_branch": "master",
+      "topics": [
+        "berkeley",
+        "boom",
+        "chisel",
+        "riscv",
+        "riscv-boom",
+        "rocket-chip",
+        "rtl",
+        "scala"
+      ],
+      "description": "SonicBOOM: The Berkeley Out-of-Order Machine",
+      "pushed_at": "2026-12-13"
+    },
+    {
+      "full_name": "twitter/algebird",
+      "stars": 2296,
+      "size_kb": 9562,
+      "default_branch": "develop",
+      "topics": [],
+      "description": "Abstract Algebra for Scala",
+      "pushed_at": "2025-11-21"
+    },
+    {
+      "full_name": "salesforce/TransmogrifAI",
+      "stars": 2280,
+      "size_kb": 128499,
+      "default_branch": "master",
+      "topics": [
+        "ai",
+        "automated-machine-learning",
+        "automl",
+        "dsl",
+        "einstein",
+        "estimators",
+        "feature-engineering",
+        "features",
+        "machine-learning",
+        "ml",
+        "pipelines",
+        "salesforce",
+        "scala",
+        "spark",
+        "sparkml",
+        "structured-data",
+        "transformations",
+        "transformers",
+        "transmogrification",
+        "transmogrify"
+      ],
+      "description": "TransmogrifAI (pronounced tr\u0103ns-m\u014fg\u02c8r\u0259-f\u012b) is an AutoML library for building modular, reusable, strongly typed machine learning workflows on Apache Spark with minimal hand-tuning",
+      "pushed_at": "2026-06-02"
+    },
+    {
+      "full_name": "twitter/finatra",
+      "stars": 2269,
+      "size_kb": 33491,
+      "default_branch": "develop",
+      "topics": [
+        "finagle",
+        "framework",
+        "guice",
+        "http",
+        "microservices",
+        "scala",
+        "slf4j",
+        "testing",
+        "thrift",
+        "twitter-server"
+      ],
+      "description": "Fast, testable, Scala services built on TwitterServer and Finagle",
+      "pushed_at": "2025-08-18"
+    },
+    {
+      "full_name": "typelevel/cats-effect",
+      "stars": 2255,
+      "size_kb": 141382,
+      "default_branch": "series/3.x",
+      "topics": [
+        "asynchronous",
+        "effects",
+        "fp",
+        "scala",
+        "typeclasses"
+      ],
+      "description": "The pure asynchronous runtime for Scala",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "typelevel/doobie",
+      "stars": 2227,
+      "size_kb": 12475,
+      "default_branch": "main",
+      "topics": [
+        "database",
+        "fp",
+        "functional-programming",
+        "jdbc",
+        "scala",
+        "typelevel"
+      ],
+      "description": "Functional JDBC layer for Scala.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "laurilehmijoki/s3_website",
+      "stars": 2212,
+      "size_kb": 2283,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Manage an S3 website: sync, deliver via CloudFront, benefit from advanced S3 website features.",
+      "pushed_at": "2023-03-23"
+    },
+    {
+      "full_name": "zio/zio-quill",
+      "stars": 2167,
+      "size_kb": 16732,
+      "default_branch": "master",
+      "topics": [
+        "cassandra",
+        "database",
+        "jdbc",
+        "linq",
+        "mysql",
+        "postgres",
+        "scala",
+        "scalajs",
+        "spark",
+        "sparksql"
+      ],
+      "description": "Compile-time Language Integrated Queries for Scala",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "coursier/coursier",
+      "stars": 2145,
+      "size_kb": 120880,
+      "default_branch": "main",
+      "topics": [
+        "launcher",
+        "sbt-plugin",
+        "scala",
+        "scala-native",
+        "scalajs"
+      ],
+      "description": "Pure Scala Artifact Fetching",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "pocorall/scaloid",
+      "stars": 2086,
+      "size_kb": 4079,
+      "default_branch": "master",
+      "topics": [
+        "scala"
+      ],
+      "description": "Scaloid makes your Android code easy to understand and maintain.",
+      "pushed_at": "2026-08-20"
+    },
+    {
+      "full_name": "SpinalHDL/SpinalHDL",
+      "stars": 2071,
+      "size_kb": 123558,
+      "default_branch": "dev",
+      "topics": [
+        "fpga",
+        "rtl",
+        "scala",
+        "verilog",
+        "vhdl"
+      ],
+      "description": "Scala based HDL",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "ValeLang/Vale",
+      "stars": 2033,
+      "size_kb": 216005,
+      "default_branch": "master",
+      "topics": [
+        "compiler",
+        "language",
+        "programming-language",
+        "systems-programming",
+        "vale"
+      ],
+      "description": "Compiler for the Vale programming language - http://vale.dev/",
+      "pushed_at": "2026-09-23"
+    },
+    {
+      "full_name": "typelevel/scalacheck",
+      "stars": 1966,
+      "size_kb": 75079,
+      "default_branch": "main",
+      "topics": [
+        "property-testing",
+        "scala",
+        "scalacheck"
+      ],
+      "description": "Property-based testing for Scala",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "MojoJolo/textteaser",
+      "stars": 1965,
+      "size_kb": 275,
+      "default_branch": "master",
+      "topics": [],
+      "description": "TextTeaser is an automatic summarization algorithm.",
+      "pushed_at": "2018-02-07"
+    },
+    {
+      "full_name": "sangria-graphql/sangria",
+      "stars": 1960,
+      "size_kb": 8620,
+      "default_branch": "main",
+      "topics": [
+        "api",
+        "graphql",
+        "sangria",
+        "scala"
+      ],
+      "description": "Scala GraphQL implementation",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "apache/cassandra-spark-connector",
+      "stars": 1960,
+      "size_kb": 21343,
+      "default_branch": "trunk",
+      "topics": [
+        "cassandra",
+        "scala",
+        "spark"
+      ],
+      "description": "Apache Spark to Apache Cassandra connector",
+      "pushed_at": "2025-04-29"
+    },
+    {
+      "full_name": "feathr-ai/feathr",
+      "stars": 1945,
+      "size_kb": 30841,
+      "default_branch": "main",
+      "topics": [
+        "apache-spark",
+        "artificial-intelligence",
+        "azure",
+        "data-engineering",
+        "data-quality",
+        "data-science",
+        "feature-engineering",
+        "feature-governance",
+        "feature-management",
+        "feature-marketplace",
+        "feature-metadata",
+        "feature-platform",
+        "feature-store",
+        "machine-learning",
+        "mlops"
+      ],
+      "description": "Feathr \u2013 A scalable, unified data and AI engineering platform for enterprise",
+      "pushed_at": "2024-04-04"
+    },
+    {
+      "full_name": "monix/monix",
+      "stars": 1932,
+      "size_kb": 18485,
+      "default_branch": "main",
+      "topics": [
+        "cats",
+        "cats-effect",
+        "fp",
+        "functional-programming",
+        "monix",
+        "reactive-programming",
+        "reactive-streams",
+        "reactivex",
+        "scala",
+        "typelevel"
+      ],
+      "description": "Asynchronous, Reactive Programming for Scala and Scala.js.",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "byzer-org/byzer-lang",
+      "stars": 1827,
+      "size_kb": 57315,
+      "default_branch": "master",
+      "topics": [
+        "bigdata",
+        "machine-learning",
+        "mlsql",
+        "sql-like-dsl"
+      ],
+      "description": "Byzer (former MLSQL): A low-code open-source programming language for data pipeline, analytics and AI.",
+      "pushed_at": "2024-05-29"
+    },
+    {
+      "full_name": "typelevel/spire",
+      "stars": 1772,
+      "size_kb": 22542,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Powerful new number types and numeric abstractions for Scala.",
+      "pushed_at": "2026-11-24"
+    },
+    {
+      "full_name": "foundweekends/giter8",
+      "stars": 1750,
+      "size_kb": 2326,
+      "default_branch": "develop",
+      "topics": [
+        "giter8",
+        "sbt-plugin",
+        "scala"
+      ],
+      "description": "a command line tool to apply templates defined on GitHub ",
+      "pushed_at": "2026-12-14"
+    },
+    {
+      "full_name": "OpenBankProject/OBP-API",
+      "stars": 1746,
+      "size_kb": 73677,
+      "default_branch": "develop",
+      "topics": [
+        "openbanking",
+        "openbanking-api",
+        "psd2",
+        "psd2-xs2a-interface",
+        "xs2a",
+        "xs2a-connector",
+        "xs2a-interface"
+      ],
+      "description": "An open source RESTful API platform for banks that supports Open Banking, XS2A, PSD2 and Open Finance through access to accounts, transactions, counterparties, payments, entitlements and metadata - plus a host of internal banking and management APIs.",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "fthomas/refined",
+      "stars": 1732,
+      "size_kb": 3945,
+      "default_branch": "master",
+      "topics": [
+        "refinement-types",
+        "scala",
+        "typelevel"
+      ],
+      "description": "Refinement types for Scala",
+      "pushed_at": "2026-12-09"
+    },
+    {
+      "full_name": "optics-dev/Monocle",
+      "stars": 1701,
+      "size_kb": 26716,
+      "default_branch": "master",
+      "topics": [
+        "cats",
+        "functional-programming",
+        "lens",
+        "optics",
+        "scala",
+        "typelevel"
+      ],
+      "description": "Optics library for Scala",
+      "pushed_at": "2026-12-07"
+    },
+    {
+      "full_name": "apache/pekko",
+      "stars": 1686,
+      "size_kb": 280470,
+      "default_branch": "main",
+      "topics": [
+        "actor-model",
+        "cloud-native",
+        "concurrency",
+        "distributed-actors",
+        "distributed-systems",
+        "high-performance",
+        "message-driven",
+        "pekko",
+        "reactive",
+        "streaming"
+      ],
+      "description": "Build highly concurrent, distributed, and resilient message-driven applications using Java/Scala",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "typelevel/skunk",
+      "stars": 1666,
+      "size_kb": 4135,
+      "default_branch": "main",
+      "topics": [
+        "cats",
+        "cats-effect",
+        "database",
+        "fs2",
+        "functional-programming",
+        "postgres",
+        "scala",
+        "scodec",
+        "typelevel"
+      ],
+      "description": "A data access library for Scala + Postgres.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "japgolly/scalajs-react",
+      "stars": 1661,
+      "size_kb": 19344,
+      "default_branch": "main",
+      "topics": [
+        "fp",
+        "functional-programming",
+        "react",
+        "reactjs",
+        "router",
+        "scala",
+        "scalajs"
+      ],
+      "description": "Facebook's React on Scala.JS",
+      "pushed_at": "2026-12-06"
+    },
+    {
+      "full_name": "TheHive-Project/Cortex",
+      "stars": 1660,
+      "size_kb": 5199,
+      "default_branch": "master",
+      "topics": [
+        "analysis",
+        "analyzer",
+        "api",
+        "cortex",
+        "cyber-threat-intelligence",
+        "dfir",
+        "digital-forensics",
+        "engine",
+        "free",
+        "free-software",
+        "incident-response",
+        "iocs",
+        "observable",
+        "open-source",
+        "python",
+        "response",
+        "rest",
+        "scala",
+        "security-incidents",
+        "thehive"
+      ],
+      "description": "Cortex: a Powerful Observable Analysis and Active Response Engine",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "ucb-bar/gemmini",
+      "stars": 1644,
+      "size_kb": 5311,
+      "default_branch": "master",
+      "topics": [
+        "accelerator",
+        "asic",
+        "dnn"
+      ],
+      "description": "Berkeley's Spatial Array Generator",
+      "pushed_at": "2026-12-09"
+    },
+    {
+      "full_name": "apache/gluten",
+      "stars": 1641,
+      "size_kb": 230786,
+      "default_branch": "main",
+      "topics": [
+        "arrow",
+        "clickhouse",
+        "simd",
+        "spark-sql",
+        "vectorization",
+        "velox"
+      ],
+      "description": "Gluten is a middle layer responsible for offloading JVM-based SQL engines' execution to native engines.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "Philippus/elastic4s",
+      "stars": 1637,
+      "size_kb": 15231,
+      "default_branch": "series/9.x",
+      "topics": [
+        "circe",
+        "elasticsearch",
+        "hacktoberfest",
+        "http",
+        "reactive-streams",
+        "rest-api",
+        "scala"
+      ],
+      "description": "\ud83d\udd0d Elasticsearch Scala Client - Reactive, Non Blocking, Type Safe, HTTP Client",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "almond-sh/almond",
+      "stars": 1631,
+      "size_kb": 44472,
+      "default_branch": "main",
+      "topics": [
+        "jupyter",
+        "jupyter-kernels",
+        "jupyter-notebook",
+        "repl",
+        "scala",
+        "spark",
+        "spark-sql"
+      ],
+      "description": "Scala kernel for Jupyter",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "sbt/sbt-native-packager",
+      "stars": 1607,
+      "size_kb": 22580,
+      "default_branch": "main",
+      "topics": [
+        "deb",
+        "docker",
+        "native-packages",
+        "rpm",
+        "sbt",
+        "sbt-docker",
+        "sbt-plugin",
+        "scala"
+      ],
+      "description": "sbt Native Packager",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "twitter/twitter-server",
+      "stars": 1604,
+      "size_kb": 5885,
+      "default_branch": "develop",
+      "topics": [
+        "finagle",
+        "finatra"
+      ],
+      "description": "Twitter-Server defines a template from which services at Twitter are built",
+      "pushed_at": "2026-02-13"
+    },
+    {
+      "full_name": "finagle/finch",
+      "stars": 1595,
+      "size_kb": 9229,
+      "default_branch": "master",
+      "topics": [
+        "circe",
+        "finagle",
+        "finch",
+        "http",
+        "json",
+        "rest",
+        "scala",
+        "web"
+      ],
+      "description": "Scala combinator library for building Finagle HTTP services",
+      "pushed_at": "2025-09-14"
+    },
+    {
+      "full_name": "ThoughtWorksInc/Binding.scala",
+      "stars": 1571,
+      "size_kb": 20336,
+      "default_branch": "12.x",
+      "topics": [
+        "data-binding",
+        "dom",
+        "front-end",
+        "fxml",
+        "gui",
+        "html",
+        "javafx",
+        "reactive-frameworks",
+        "scala",
+        "scalajs",
+        "web-framework",
+        "xml"
+      ],
+      "description": "Reactive data-binding for Scala",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "full_name": "OSCPU/NutShell",
+      "stars": 1569,
+      "size_kb": 18699,
+      "default_branch": "master",
+      "topics": [],
+      "description": "RISC-V SoC designed by students in UCAS",
+      "pushed_at": "2026-11-25"
+    },
+    {
+      "full_name": "holdenk/spark-testing-base",
+      "stars": 1555,
+      "size_kb": 1321,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Base classes to use when writing tests with Spark",
+      "pushed_at": "2026-12-10"
+    },
+    {
+      "full_name": "combust/mleap",
+      "stars": 1544,
+      "size_kb": 3684,
+      "default_branch": "master",
+      "topics": [
+        "data-pipelines",
+        "python",
+        "scala",
+        "scikit-learn",
+        "spark",
+        "tensorflow",
+        "transformers"
+      ],
+      "description": "MLeap: Deploy ML Pipelines to Production",
+      "pushed_at": "2026-11-09"
+    },
+    {
+      "full_name": "pureconfig/pureconfig",
+      "stars": 1540,
+      "size_kb": 5866,
+      "default_branch": "master",
+      "topics": [
+        "configuration",
+        "hacktoberfest",
+        "pureconfig",
+        "scala",
+        "scala-library",
+        "shapeless"
+      ],
+      "description": "A boilerplate-free library for loading configuration files",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "sryza/aas",
+      "stars": 1525,
+      "size_kb": 72651,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Code to accompany Advanced Analytics with Spark from O'Reilly Media",
+      "pushed_at": "2024-09-25"
+    },
+    {
+      "full_name": "softwaremill/sttp",
+      "stars": 1507,
+      "size_kb": 12317,
+      "default_branch": "master",
+      "topics": [
+        "akka-http",
+        "asynchronous",
+        "cats",
+        "client",
+        "distributed-tracing",
+        "http",
+        "http-client",
+        "httpclient",
+        "interpolator",
+        "monix",
+        "okhttp",
+        "reactive-streams",
+        "scala",
+        "scalaz",
+        "synchronous",
+        "uri",
+        "zipkin",
+        "zipkin-brave"
+      ],
+      "description": "The Scala HTTP client you always wanted!",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "locationtech/geomesa",
+      "stars": 1501,
+      "size_kb": 83851,
+      "default_branch": "main",
+      "topics": [],
+      "description": "GeoMesa is a suite of tools for working with big geo-spatial data in a distributed fashion.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scalameta/scalafmt",
+      "stars": 1497,
+      "size_kb": 33729,
+      "default_branch": "main",
+      "topics": [
+        "formatter",
+        "scala"
+      ],
+      "description": "Code formatter for Scala",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "json4s/json4s",
+      "stars": 1485,
+      "size_kb": 4181,
+      "default_branch": "master",
+      "topics": [
+        "jackson",
+        "json",
+        "scala"
+      ],
+      "description": "JSON library",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "softwaremill/tapir",
+      "stars": 1476,
+      "size_kb": 25540,
+      "default_branch": "master",
+      "topics": [
+        "akka",
+        "akka-http",
+        "declarative",
+        "documentation",
+        "functional-programming",
+        "http",
+        "http-client",
+        "http-requests",
+        "http-server",
+        "http4s",
+        "observability",
+        "openapi",
+        "play-framework",
+        "scala",
+        "sttp",
+        "type-safe",
+        "zio"
+      ],
+      "description": "Rapid development of self-documenting APIs",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "vkostyukov/scalacaster",
+      "stars": 1473,
+      "size_kb": 227,
+      "default_branch": "master",
+      "topics": [
+        "algorithm",
+        "data-structures",
+        "functional-programming",
+        "okasaki",
+        "scala"
+      ],
+      "description": "Purely Functional Algorithms and Data Structures in Scala",
+      "pushed_at": "2023-08-14"
+    },
+    {
+      "full_name": "pathikrit/better-files",
+      "stars": 1472,
+      "size_kb": 6604,
+      "default_branch": "master",
+      "topics": [
+        "java-interoperability",
+        "scala",
+        "scanner"
+      ],
+      "description": "Simple, safe and intuitive Scala I/O",
+      "pushed_at": "2024-08-13"
+    },
+    {
+      "full_name": "filodb/FiloDB",
+      "stars": 1466,
+      "size_kb": 36448,
+      "default_branch": "develop",
+      "topics": [
+        "database",
+        "distributed",
+        "kafka",
+        "metrics",
+        "prometheus",
+        "reactive",
+        "scala",
+        "time-series"
+      ],
+      "description": "Distributed Prometheus time series database",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "guardian/grid",
+      "stars": 1461,
+      "size_kb": 159158,
+      "default_branch": "main",
+      "topics": [
+        "production"
+      ],
+      "description": "The Guardian\u2019s image management system",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "apache/carbondata",
+      "stars": 1453,
+      "size_kb": 87039,
+      "default_branch": "master",
+      "topics": [
+        "apache",
+        "big-data",
+        "carbondata",
+        "data-format",
+        "hadoop",
+        "java",
+        "scala",
+        "spark"
+      ],
+      "description": "High performance data store solution",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "paypal/squbs",
+      "stars": 1427,
+      "size_kb": 7904,
+      "default_branch": "master",
+      "topics": [
+        "akka",
+        "akka-http",
+        "akka-streams",
+        "http-client",
+        "reactive"
+      ],
+      "description": "Akka Streams & Akka HTTP for Large-Scale Production Deployments",
+      "pushed_at": "2024-04-17"
+    },
+    {
+      "full_name": "kamon-io/Kamon",
+      "stars": 1426,
+      "size_kb": 15848,
+      "default_branch": "master",
+      "topics": [
+        "distributed-tracing",
+        "java",
+        "kamon",
+        "metrics",
+        "monitoring",
+        "otel",
+        "scala",
+        "time",
+        "tracing"
+      ],
+      "description": "Distributed Tracing, Metrics and Context Propagation for applications running on the JVM",
+      "pushed_at": "2026-09-03"
+    },
+    {
+      "full_name": "databricks/LearningSparkV2",
+      "stars": 1419,
+      "size_kb": 78816,
+      "default_branch": "master",
+      "topics": [
+        "apache-spark",
+        "delta-lake",
+        "mlflow",
+        "mllib",
+        "spark",
+        "spark-mllib",
+        "spark-sql",
+        "structured-streaming"
+      ],
+      "description": "This is the github repo for Learning Spark: Lightning-Fast Data Analytics [2nd Edition]",
+      "pushed_at": "2025-01-28"
+    },
+    {
+      "full_name": "akka/alpakka-kafka",
+      "stars": 1418,
+      "size_kb": 4576,
+      "default_branch": "main",
+      "topics": [
+        "akka",
+        "akka-streams",
+        "java",
+        "kafka",
+        "kafka-client",
+        "kafka-connector",
+        "reactive",
+        "reactive-streams",
+        "scala"
+      ],
+      "description": "Alpakka Kafka connector - Alpakka is a Reactive Enterprise Integration library for Java and Scala, based on Reactive Streams and Akka.",
+      "pushed_at": "2026-12-02"
+    },
+    {
+      "full_name": "mesos/spark",
+      "stars": 1418,
+      "size_kb": 72924,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Lightning-fast cluster computing in Java, Scala and Python.",
+      "pushed_at": "2014-04-08"
+    },
+    {
+      "full_name": "ACINQ/eclair",
+      "stars": 1350,
+      "size_kb": 88211,
+      "default_branch": "master",
+      "topics": [
+        "bitcoin",
+        "blockchain",
+        "cryptocurrency",
+        "eclair",
+        "lightning",
+        "lightning-network",
+        "payments"
+      ],
+      "description": "A scala implementation of the Lightning Network.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "akka/akka-http",
+      "stars": 1350,
+      "size_kb": 19586,
+      "default_branch": "main",
+      "topics": [
+        "akka",
+        "akka-http",
+        "hacktoberfest",
+        "http",
+        "http-client",
+        "http-server",
+        "http2",
+        "reactive",
+        "streaming",
+        "websocket"
+      ],
+      "description": "The Streaming-first HTTP server/module of Akka",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scalapb/ScalaPB",
+      "stars": 1344,
+      "size_kb": 14228,
+      "default_branch": "master",
+      "topics": [
+        "protocol-buffers",
+        "scala",
+        "scalapb"
+      ],
+      "description": "Protocol buffer compiler for Scala.",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "apache/datafusion-comet",
+      "stars": 1334,
+      "size_kb": 123387,
+      "default_branch": "main",
+      "topics": [
+        "arrow",
+        "datafusion",
+        "rust",
+        "spark"
+      ],
+      "description": "Apache DataFusion Comet Spark Accelerator",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "softwaremill/macwire",
+      "stars": 1314,
+      "size_kb": 1566,
+      "default_branch": "master",
+      "topics": [
+        "dependency-injection",
+        "macwire",
+        "scala"
+      ],
+      "description": "Zero-cost, compile-time, type-safe dependency injection library.",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "full_name": "scalikejdbc/scalikejdbc",
+      "stars": 1280,
+      "size_kb": 7932,
+      "default_branch": "master",
+      "topics": [
+        "database",
+        "h2",
+        "jdbc",
+        "mysql",
+        "postgresql",
+        "scala"
+      ],
+      "description": "A tidy SQL-based DB access library for Scala developers. This library naturally wraps JDBC APIs and provides you easy-to-use APIs.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "lift/framework",
+      "stars": 1280,
+      "size_kb": 17322,
+      "default_branch": "main",
+      "topics": [
+        "framework",
+        "lift",
+        "lift-framework",
+        "real-time",
+        "scala",
+        "view-first",
+        "web"
+      ],
+      "description": "Lift Framework",
+      "pushed_at": "2026-11-09"
+    },
+    {
+      "full_name": "akka/alpakka",
+      "stars": 1266,
+      "size_kb": 97055,
+      "default_branch": "main",
+      "topics": [
+        "akka",
+        "akka-stream",
+        "akka-streams-connectors",
+        "hacktoberfest",
+        "integration",
+        "messaging",
+        "reactive",
+        "reactive-streams"
+      ],
+      "description": "Alpakka is a Reactive Enterprise Integration library for Java and Scala, based on Reactive Streams and Akka.",
+      "pushed_at": "2026-12-09"
+    },
+    {
+      "full_name": "scalalandio/chimney",
+      "stars": 1260,
+      "size_kb": 14032,
+      "default_branch": "master",
+      "topics": [
+        "auto-mapping",
+        "automatic-conversion",
+        "boilerplate",
+        "contributors-welcome",
+        "conversion",
+        "data-rewriting",
+        "derivation",
+        "generic-programming",
+        "jvm",
+        "macros",
+        "metaprogramming",
+        "scala",
+        "scala-library",
+        "scala-native",
+        "scala3",
+        "scalajs",
+        "transformation",
+        "type-mapping"
+      ],
+      "description": "Scala library for boilerplate-free, type-safe data transformations",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "seveniruby/AppCrawler",
+      "stars": 1243,
+      "size_kb": 65278,
+      "default_branch": "master",
+      "topics": [
+        "appium",
+        "appium-app",
+        "crawler",
+        "diff",
+        "scala",
+        "xpath"
+      ],
+      "description": "\u57fa\u4e8eappium\u7684app\u81ea\u52a8\u904d\u5386\u5de5\u5177",
+      "pushed_at": "2026-04-20"
+    },
+    {
+      "full_name": "twitter/rsc",
+      "stars": 1232,
+      "size_kb": 3335,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Experimental Scala compiler focused on compilation speed",
+      "pushed_at": "2021-10-21"
+    },
+    {
+      "full_name": "JetBrains/intellij-scala",
+      "stars": 1231,
+      "size_kb": 288605,
+      "default_branch": "idea263.x",
+      "topics": [
+        "intellij-idea",
+        "intellij-plugin",
+        "scala"
+      ],
+      "description": "Scala plugin for IntelliJ IDEA",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "lloydmeta/enumeratum",
+      "stars": 1226,
+      "size_kb": 1556,
+      "default_branch": "master",
+      "topics": [
+        "enum",
+        "enumerations",
+        "integrations",
+        "scala",
+        "value-enum"
+      ],
+      "description": "A type-safe, reflection-free, powerful enumeration implementation for Scala with exhaustive pattern match warnings and helpful integrations.",
+      "pushed_at": "2026-11-21"
+    },
+    {
+      "full_name": "twosigma/flint",
+      "stars": 1222,
+      "size_kb": 1503,
+      "default_branch": "master",
+      "topics": [
+        "spark",
+        "timeseries"
+      ],
+      "description": "A Time Series Library for Apache Spark",
+      "pushed_at": "2020-07-03"
+    },
+    {
+      "full_name": "graphframes/graphframes",
+      "stars": 1216,
+      "size_kb": 6727,
+      "default_branch": "main",
+      "topics": [
+        "apache-spark",
+        "big-data",
+        "connected-components",
+        "dataframe",
+        "dataframes",
+        "graph-algorithms",
+        "graph-analysis",
+        "graph-theory",
+        "graphs",
+        "network-motif",
+        "network-motifs",
+        "networks",
+        "pyspark",
+        "spark"
+      ],
+      "description": "GraphFrames is a package for Apache Spark which provides DataFrame-based Graphs",
+      "pushed_at": "2026-11-24"
+    },
+    {
+      "full_name": "NetLogo/NetLogo",
+      "stars": 1208,
+      "size_kb": 139198,
+      "default_branch": "main",
+      "topics": [
+        "agent-based-modeling",
+        "logo",
+        "netlogo"
+      ],
+      "description": "turtles, patches, and links for kids, teachers, and scientists",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scala-steward-org/scala-steward",
+      "stars": 1201,
+      "size_kb": 10814,
+      "default_branch": "main",
+      "topics": [
+        "azure-repos",
+        "bitbucket",
+        "bot",
+        "dependencies",
+        "forgejo",
+        "github",
+        "gitlab",
+        "gradle",
+        "maven",
+        "mill",
+        "plugins",
+        "sbt",
+        "scala",
+        "scala-cli",
+        "scala-steward",
+        "update-service"
+      ],
+      "description": ":robot: A bot that helps you keep your projects up-to-date",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "sryza/spark-timeseries",
+      "stars": 1194,
+      "size_kb": 1995,
+      "default_branch": "master",
+      "topics": [],
+      "description": "A library for time series analysis on Apache Spark",
+      "pushed_at": "2020-10-13"
+    },
+    {
+      "full_name": "lihaoyi/Metascala",
+      "stars": 1186,
+      "size_kb": 2395,
+      "default_branch": "master",
+      "topics": [],
+      "description": "A JVM written in Scala",
+      "pushed_at": "2023-07-23"
+    },
+    {
+      "full_name": "jaliss/securesocial",
+      "stars": 1182,
+      "size_kb": 7524,
+      "default_branch": "master",
+      "topics": [],
+      "description": "A module that provides OAuth, OAuth2 and OpenID authentication for Play Framework applications",
+      "pushed_at": "2020-10-09"
+    },
+    {
+      "full_name": "killrweather/killrweather",
+      "stars": 1176,
+      "size_kb": 16455,
+      "default_branch": "master",
+      "topics": [],
+      "description": "KillrWeather is a reference application (work in progress) showing how to easily integrate streaming and batch data processing with Apache Spark Streaming, Apache Cassandra, Apache Kafka and Akka for fast, streaming computations on time series data in asynchronous event-driven environments. ",
+      "pushed_at": "2017-01-05"
+    },
+    {
+      "full_name": "raymondchins/Bridgeplay",
+      "stars": 1171,
+      "size_kb": 107951,
+      "default_branch": "main",
+      "topics": [
+        "apple-silicon",
+        "d3dmetal",
+        "dxmt",
+        "dxvk",
+        "game-porting-toolkit",
+        "gptk",
+        "mac-gaming",
+        "macos",
+        "metalfx",
+        "rosetta-2",
+        "steam",
+        "steam-play",
+        "wine",
+        "winecx"
+      ],
+      "description": "Free fork of NotProton: Windows Steam games in Mac Steam, on CodeWeavers' Wine and Apple's Game Porting Toolkit",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "scalatest/scalatest",
+      "stars": 1170,
+      "size_kb": 54758,
+      "default_branch": "main",
+      "topics": [],
+      "description": "A testing tool for Scala and Java developers",
+      "pushed_at": "2026-11-08"
+    },
+    {
+      "full_name": "wavesplatform/Waves",
+      "stars": 1162,
+      "size_kb": 63845,
+      "default_branch": "version-1.6.x",
+      "topics": [
+        "blockchain",
+        "cryptography",
+        "decentralized-applications",
+        "smart-contracts"
+      ],
+      "description": "Reference Waves Blockchain Node (client) implementation on Scala",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "scala/scala-async",
+      "stars": 1160,
+      "size_kb": 1836,
+      "default_branch": "main",
+      "topics": [
+        "asynchronous",
+        "concurrency",
+        "scala",
+        "scala-async"
+      ],
+      "description": "An asynchronous programming facility for Scala",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "scalameta/scalameta",
+      "stars": 1159,
+      "size_kb": 36516,
+      "default_branch": "main",
+      "topics": [
+        "metaprogramming",
+        "parser",
+        "pretty-printer",
+        "scala",
+        "semantic",
+        "semanticdb",
+        "syntactic"
+      ],
+      "description": "Library to read, analyze, transform and generate Scala programs",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "com-lihaoyi/fastparse",
+      "stars": 1133,
+      "size_kb": 13657,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Writing Fast Parsers Fast in Scala",
+      "pushed_at": "2026-08-20"
+    },
+    {
+      "full_name": "tumblr/colossus",
+      "stars": 1128,
+      "size_kb": 9048,
+      "default_branch": "master",
+      "topics": [
+        "microservice-framework",
+        "scala"
+      ],
+      "description": "I/O and Microservice library for Scala",
+      "pushed_at": "2021-08-14"
+    },
+    {
+      "full_name": "TheAlgorithms/Scala",
+      "stars": 1106,
+      "size_kb": 282,
+      "default_branch": "master",
+      "topics": [
+        "algorithms",
+        "datastructures",
+        "dsa",
+        "education",
+        "educational",
+        "hacktoberfest",
+        "scala"
+      ],
+      "description": "All Algorithms implemented in Scala",
+      "pushed_at": "2024-10-06"
+    },
+    {
+      "full_name": "wartremover/wartremover",
+      "stars": 1102,
+      "size_kb": 2126,
+      "default_branch": "master",
+      "topics": [
+        "compiler-plugin",
+        "linter",
+        "macros",
+        "scala"
+      ],
+      "description": "Flexible Scala code linting tool",
+      "pushed_at": "2026-12-16"
+    },
+    {
+      "full_name": "airbnb/chronon",
+      "stars": 1088,
+      "size_kb": 14302,
+      "default_branch": "main",
+      "topics": [
+        "ai",
+        "ml"
+      ],
+      "description": "Chronon is a data platform for serving for AI/ML applications.",
+      "pushed_at": "2026-12-12"
+    },
+    {
+      "full_name": "broadinstitute/cromwell",
+      "stars": 1084,
+      "size_kb": 51701,
+      "default_branch": "develop",
+      "topics": [
+        "application",
+        "bioinformatics",
+        "cloud",
+        "containers",
+        "docker",
+        "executor",
+        "ga4gh",
+        "hpc",
+        "scala",
+        "wdl",
+        "workflow",
+        "workflow-description-language",
+        "workflow-execution"
+      ],
+      "description": "Scientific workflow engine designed for simplicity & scalability. Trivially transition between one off use cases to massive scale production environments",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "jacksu/utils4s",
+      "stars": 1076,
+      "size_kb": 10778,
+      "default_branch": "master",
+      "topics": [
+        "akka",
+        "breeze",
+        "json4s",
+        "scala",
+        "scala-demo",
+        "scala-spark",
+        "spark",
+        "spark-streaming"
+      ],
+      "description": "scala\u3001spark\u4f7f\u7528\u8fc7\u7a0b\u4e2d\uff0c\u5404\u79cd\u6d4b\u8bd5\u7528\u4f8b\u4ee5\u53ca\u76f8\u5173\u8d44\u6599\u6574\u7406",
+      "pushed_at": "2019-02-09"
+    },
+    {
+      "full_name": "pauljamescleary/scala-pet-store",
+      "stars": 1075,
+      "size_kb": 1341,
+      "default_branch": "master",
+      "topics": [
+        "cats",
+        "circe",
+        "doobie",
+        "example",
+        "final",
+        "finally-tagless",
+        "http4s",
+        "project",
+        "reference",
+        "rest",
+        "rest-api",
+        "sample",
+        "scala",
+        "tagless",
+        "tagless-final",
+        "typelevel"
+      ],
+      "description": "An implementation of the java pet store using FP techniques in scala",
+      "pushed_at": "2026-04-13"
+    },
+    {
+      "full_name": "lensesio/stream-reactor",
+      "stars": 1070,
+      "size_kb": 28235,
+      "default_branch": "master",
+      "topics": [
+        "awss3",
+        "azure-datalake",
+        "cassandra",
+        "connector",
+        "cosmosdb",
+        "elasticsearch",
+        "eventhubs",
+        "gcp",
+        "http",
+        "influxdb",
+        "jms",
+        "kafka",
+        "kafka-connect",
+        "mongodb",
+        "mqtt",
+        "pubsub",
+        "s3"
+      ],
+      "description": "A collection of Kafka Connect sinks and sources maintained by Lenses.io.",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "firesim/firesim",
+      "stars": 1068,
+      "size_kb": 64314,
+      "default_branch": "main",
+      "topics": [
+        "boom",
+        "cloud",
+        "datacenter",
+        "firesim",
+        "fpga",
+        "hardware",
+        "on-prem",
+        "risc-v",
+        "rocket-chip",
+        "simulation"
+      ],
+      "description": "FireSim: Fast and Effortless FPGA-accelerated Hardware Simulation with On-Prem and Cloud Flexibility",
+      "pushed_at": "2026-12-11"
+    },
+    {
+      "full_name": "mpeltonen/sbt-idea",
+      "stars": 1063,
+      "size_kb": 12809,
+      "default_branch": "sbt-0.13",
+      "topics": [],
+      "description": "A simple-build-tool (sbt) plugin/processor for creating IntelliJ IDEA project files",
+      "pushed_at": "2017-12-27"
+    },
+    {
+      "full_name": "bigdatagenomics/adam",
+      "stars": 1062,
+      "size_kb": 13077,
+      "default_branch": "master",
+      "topics": [
+        "avro",
+        "big-data",
+        "bioinformatics",
+        "genomics",
+        "java",
+        "parquet",
+        "python",
+        "r",
+        "scala",
+        "spark"
+      ],
+      "description": "ADAM is a genomics analysis platform with specialized file formats built using Apache Avro, Apache Spark, and Apache Parquet. Apache 2 licensed.",
+      "pushed_at": "2026-03-17"
+    },
+    {
+      "full_name": "twitter/cassovary",
+      "stars": 1051,
+      "size_kb": 52777,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Cassovary is a simple big graph processing library for the JVM",
+      "pushed_at": "2021-10-08"
+    },
+    {
+      "full_name": "outworkers/phantom",
+      "stars": 1044,
+      "size_kb": 7097,
+      "default_branch": "develop",
+      "topics": [
+        "cassandra",
+        "datastax-enterprise",
+        "phantom",
+        "reactive",
+        "reactive-streams",
+        "scala"
+      ],
+      "description": "Schema safe, type-safe, reactive Scala driver for Cassandra/Datastax Enterprise",
+      "pushed_at": "2023-04-05"
+    },
+    {
+      "full_name": "NVIDIA/cudf-spark",
+      "stars": 1024,
+      "size_kb": 85172,
+      "default_branch": "main",
+      "topics": [
+        "big-data",
+        "gpu",
+        "rapids",
+        "spark"
+      ],
+      "description": "NVIDIA cuDF for Apache Spark plugin - accelerate Apache Spark with GPUs",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "elipsitz/gamebub",
+      "stars": 1018,
+      "size_kb": 12536,
+      "default_branch": "handheld",
+      "topics": [],
+      "description": "Open-source FPGA retro emulation handheld ",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "cloudera/livy",
+      "stars": 1006,
+      "size_kb": 2302,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Livy is an open source REST interface for interacting with Apache Spark from anywhere",
+      "pushed_at": "2022-10-05"
+    },
+    {
+      "full_name": "ghostdogpr/caliban",
+      "stars": 996,
+      "size_kb": 20110,
+      "default_branch": "series/3.x",
+      "topics": [
+        "functional-programming",
+        "graphql",
+        "graphql-client",
+        "graphql-server",
+        "scala"
+      ],
+      "description": "Functional GraphQL library for Scala",
+      "pushed_at": "2026-12-17"
+    },
+    {
+      "full_name": "amplab/shark",
+      "stars": 990,
+      "size_kb": 12610,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Development in Shark has been ended.",
+      "pushed_at": "2015-08-11"
+    },
+    {
+      "full_name": "lihaoyi/scala.rx",
+      "stars": 984,
+      "size_kb": 2742,
+      "default_branch": "master",
+      "topics": [],
+      "description": "An experimental library for Functional Reactive Programming in Scala",
+      "pushed_at": "2023-06-10"
+    },
+    {
+      "full_name": "h2oai/sparkling-water",
+      "stars": 982,
+      "size_kb": 50501,
+      "default_branch": "master",
+      "topics": [
+        "big-data",
+        "h2o",
+        "integration",
+        "machine-learning",
+        "pyspark",
+        "pysparkling",
+        "rsparkling",
+        "scala",
+        "spark"
+      ],
+      "description": "Sparkling Water provides H2O functionality inside Spark cluster",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "THU-DSP-LAB/ventus-gpgpu",
+      "stars": 980,
+      "size_kb": 40490,
+      "default_branch": "master",
+      "topics": [],
+      "description": "GPGPU processor supporting RISCV-V extension, developed with Chisel HDL",
+      "pushed_at": "2026-11-30"
+    },
+    {
+      "full_name": "spray/spray-json",
+      "stars": 969,
+      "size_kb": 924,
+      "default_branch": "release/1.3.x",
+      "topics": [
+        "json",
+        "json-parser",
+        "json-serialization",
+        "scala"
+      ],
+      "description": "A lightweight, clean and simple JSON implementation in Scala",
+      "pushed_at": "2024-01-10"
+    },
+    {
+      "full_name": "delta-io/delta-sharing",
+      "stars": 966,
+      "size_kb": 4371,
+      "default_branch": "main",
+      "topics": [
+        "big-data",
+        "data-sharing",
+        "delta-lake",
+        "pandas",
+        "spark"
+      ],
+      "description": "An open protocol for secure data sharing",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "apache/livy",
+      "stars": 963,
+      "size_kb": 4392,
+      "default_branch": "master",
+      "topics": [
+        "apachelivy",
+        "bigdata",
+        "livy",
+        "spark"
+      ],
+      "description": "Apache Livy is an open source REST interface for interacting with Apache Spark from anywhere.",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "sscarduzio/elasticsearch-readonlyrest-plugin",
+      "stars": 956,
+      "size_kb": 110616,
+      "default_branch": "develop",
+      "topics": [
+        "elasticsearch",
+        "elasticsearch-plugin",
+        "elasticsearch-security",
+        "java",
+        "kibana",
+        "netty",
+        "security"
+      ],
+      "description": "Free Elasticsearch security plugin and Kibana security plugin: super-easy Kibana multi-tenancy, Encryption, Authentication, Authorization, Auditing",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "dbpedia/extraction-framework",
+      "stars": 954,
+      "size_kb": 193725,
+      "default_branch": "master",
+      "topics": [],
+      "description": "The software used to extract structured data from Wikipedia",
+      "pushed_at": "2026-11-13"
+    },
+    {
+      "full_name": "RedisLabs/spark-redis",
+      "stars": 944,
+      "size_kb": 2650,
+      "default_branch": "master",
+      "topics": [
+        "dataframe",
+        "java",
+        "redis",
+        "spark"
+      ],
+      "description": "A connector for Spark that allows reading and writing to/from Redis cluster",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "scalacenter/bloop",
+      "stars": 944,
+      "size_kb": 108609,
+      "default_branch": "main",
+      "topics": [
+        "build-system",
+        "build-tools",
+        "compilation-server",
+        "developer-tools",
+        "java",
+        "productivity",
+        "scala"
+      ],
+      "description": "Bloop is a build server and CLI tool to compile, test and run Scala fast from any editor or build tool.",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "typelevel/squants",
+      "stars": 930,
+      "size_kb": 5348,
+      "default_branch": "master",
+      "topics": [],
+      "description": "The Scala API for Quantities, Units of Measure and Dimensional Analysis",
+      "pushed_at": "2026-11-26"
+    },
+    {
+      "full_name": "typelevel/simulacrum",
+      "stars": 925,
+      "size_kb": 382,
+      "default_branch": "master",
+      "topics": [],
+      "description": "First class syntax support for type classes in Scala",
+      "pushed_at": "2024-03-27"
+    },
+    {
+      "full_name": "scala-garden/scala-logging",
+      "stars": 923,
+      "size_kb": 420,
+      "default_branch": "main",
+      "topics": [
+        "jvm",
+        "logback",
+        "logging",
+        "macros",
+        "sbt",
+        "scala",
+        "slf4j"
+      ],
+      "description": "Convenient and performant logging library for Scala wrapping SLF4J.",
+      "pushed_at": "2026-12-11"
+    },
+    {
+      "full_name": "typelevel/kind-projector",
+      "stars": 923,
+      "size_kb": 465,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Compiler plugin for making type lambdas (type projections) easier to write",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "full_name": "wzhe06/SparkCTR",
+      "stars": 919,
+      "size_kb": 36743,
+      "default_branch": "master",
+      "topics": [
+        "computational-advertising",
+        "ctr-prediction",
+        "machine-learning",
+        "scala",
+        "spark",
+        "spark-ml",
+        "spark-mllib"
+      ],
+      "description": "CTR prediction model based on spark(LR, GBDT, DNN)",
+      "pushed_at": "2020-03-06"
+    },
+    {
+      "full_name": "BIDData/BIDMach",
+      "stars": 917,
+      "size_kb": 40635,
+      "default_branch": "master",
+      "topics": [],
+      "description": "CPU and GPU-accelerated Machine Learning Library",
+      "pushed_at": "2022-10-04"
+    },
+    {
+      "full_name": "typelevel/frameless",
+      "stars": 900,
+      "size_kb": 3403,
+      "default_branch": "master",
+      "topics": [
+        "fp",
+        "functional-programming",
+        "scala",
+        "spark",
+        "typelevel"
+      ],
+      "description": "Expressive types for Spark.",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "twitter/twitter-korean-text",
+      "stars": 889,
+      "size_kb": 28942,
+      "default_branch": "master",
+      "topics": [],
+      "description": "Korean tokenizer",
+      "pushed_at": "2023-04-10"
+    },
+    {
+      "full_name": "zio/zio-http",
+      "stars": 883,
+      "size_kb": 97059,
+      "default_branch": "main",
+      "topics": [
+        "http",
+        "http-client",
+        "http-server",
+        "scala",
+        "websocket",
+        "zio"
+      ],
+      "description": "A next-generation Scala framework for building scalable, correct, and efficient HTTP clients and servers",
+      "pushed_at": "2026-12-18"
+    },
+    {
+      "full_name": "ReactiveX/RxScala",
+      "stars": 881,
+      "size_kb": 2020,
+      "default_branch": "0.x",
+      "topics": [],
+      "description": "RxScala \u2013 Reactive Extensions for Scala \u2013 a library for composing asynchronous and event-based programs using observable sequences",
+      "pushed_at": "2020-01-08"
+    },
+    {
+      "full_name": "scalacenter/scalafix",
+      "stars": 878,
+      "size_kb": 14648,
+      "default_branch": "main",
+      "topics": [
+        "dotty",
+        "linter",
+        "metaprogramming",
+        "refactoring",
+        "rewrite",
+        "sbt",
+        "scala",
+        "scalafix"
+      ],
+      "description": "Refactoring and linting tool for Scala",
+      "pushed_at": "2026-11-30"
+    },
+    {
+      "full_name": "spray/sbt-revolver",
+      "stars": 867,
+      "size_kb": 445,
+      "default_branch": "main",
+      "topics": [],
+      "description": "An SBT plugin for dangerously fast development turnaround in Scala",
+      "pushed_at": "2024-10-18"
+    },
+    {
+      "full_name": "nscala-time/nscala-time",
+      "stars": 866,
+      "size_kb": 1515,
+      "default_branch": "master",
+      "topics": [
+        "datetime",
+        "joda",
+        "scala"
+      ],
+      "description": "A new Scala wrapper for Joda Time based on scala-time",
+      "pushed_at": "2026-12-15"
+    },
+    {
+      "full_name": "softwaremill/quicklens",
+      "stars": 853,
+      "size_kb": 775,
+      "default_branch": "master",
+      "topics": [
+        "functional-programming",
+        "lenses",
+        "scala"
+      ],
+      "description": "Modify deeply nested case class fields",
+      "pushed_at": "2026-11-29"
+    },
+    {
+      "full_name": "ReactiveMongo/ReactiveMongo",
+      "stars": 852,
+      "size_kb": 7876,
+      "default_branch": "master",
+      "topics": [
+        "asynchronous",
+        "database",
+        "driver",
+        "mongodb",
+        "reactive",
+        "reactivemongo",
+        "scala"
+      ],
+      "description": ":leaves: Non-blocking, Reactive MongoDB Driver for Scala",
+      "pushed_at": "2026-12-06"
+    },
+    {
+      "full_name": "tminglei/slick-pg",
+      "stars": 845,
+      "size_kb": 2698,
+      "default_branch": "master",
+      "topics": [
+        "postgres",
+        "scala",
+        "slick",
+        "slick-extension"
+      ],
+      "description": "Slick extensions for PostgreSQL",
+      "pushed_at": "2026-08-14"
+    },
+    {
+      "full_name": "raquo/Laminar",
+      "stars": 843,
+      "size_kb": 11321,
+      "default_branch": "master",
+      "topics": [
+        "dom-manipulation",
+        "functional-reactive-programming",
+        "reactive-streams",
+        "scala",
+        "scala-js",
+        "scalajs",
+        "ui"
+      ],
+      "description": "Simple, expressive, and safe UI library for Scala.js",
+      "pushed_at": "2026-12-10"
+    },
+    {
+      "full_name": "LucaCanali/sparkMeasure",
+      "stars": 833,
+      "size_kb": 2054,
+      "default_branch": "master",
+      "topics": [
+        "apache-spark",
+        "performance-metrics",
+        "performance-troubleshooting",
+        "python",
+        "scala",
+        "spark"
+      ],
+      "description": "This repository contains the development code for sparkMeasure, an Apache Spark performance analysis and troubleshooting library. It simplifies collecting, aggregating, and exporting Spark task/stage metrics, and is designed for practical use by developers and data engineers in interactive analysis, testing, and production monitoring workflows.",
+      "pushed_at": "2026-11-30"
+    },
+    {
+      "full_name": "getkyo/kyo",
+      "stars": 832,
+      "size_kb": 95100,
+      "default_branch": "main",
+      "topics": [],
+      "description": "Toolkit for Scala Development",
+      "pushed_at": "2026-12-13"
+    },
+    {
+      "full_name": "eligosource/eventsourced",
+      "stars": 825,
+      "size_kb": 7850,
+      "default_branch": "master",
+      "topics": [],
+      "description": "A library for building reliable, scalable and distributed event-sourced applications in Scala",
+      "pushed_at": "2014-05-13"
+    },
+    {
+      "full_name": "precog/matryoshka",
+      "stars": 822,
+      "size_kb": 6812,
+      "default_branch": "master",
+      "topics": [
+        "algebra",
+        "fold",
+        "recursion-schemes",
+        "recursive-structures",
+        "traversal"
+      ],
+      "description": "Generalized recursion schemes and traversals for Scala.",
+      "pushed_at": "2020-04-01"
+    },
+    {
+      "full_name": "scodec/scodec",
+      "stars": 819,
+      "size_kb": 7849,
+      "default_branch": "main",
+      "topics": [
+        "binary",
+        "decoding",
+        "encoding",
+        "scala",
+        "scodec",
+        "typelevel"
+      ],
+      "description": "Scala combinator library for working with binary data",
+      "pushed_at": "2026-09-08"
+    },
+    {
+      "full_name": "XiaoMi/MiNLP",
+      "stars": 812,
+      "size_kb": 111174,
+      "default_branch": "main",
+      "topics": [
+        "nlp",
+        "python3",
+        "tensorflow"
+      ],
+      "description": "XiaoMi Natural Language Processing Toolkits ",
+      "pushed_at": "2025-11-27"
+    },
+    {
+      "full_name": "softwaremill/magnolia",
+      "stars": 800,
+      "size_kb": 2137,
+      "default_branch": "scala3",
+      "topics": [
+        "datatypes",
+        "derives-typeclasses",
+        "generic-derivation",
+        "generic-programming",
+        "implicit-search",
+        "magnolia-derivation",
+        "scala",
+        "typeclass",
+        "typeclass-derivation",
+        "typeclasses"
+      ],
+      "description": "Easy, fast, transparent generic derivation of typeclass instances",
+      "pushed_at": "2026-12-08"
+    },
+    {
+      "full_name": "sbt/sbt-jmh",
+      "stars": 796,
+      "size_kb": 578,
+      "default_branch": "main",
+      "topics": [
+        "benchmark",
+        "openjdk",
+        "scala"
+      ],
+      "description": "\"Trust no one, bench everything.\" - sbt plugin for JMH (Java Microbenchmark Harness)",
+      "pushed_at": "2026-12-15"
+    }
+  ],
+  "skipped_over_350mb": [
+    [
+      "apache/spark",
+      681635,
+      44809
+    ],
+    [
+      "lichess-org/lila",
+      761559,
+      19163
+    ],
+    [
+      "guardian/frontend",
+      705125,
+      5896
+    ],
+    [
+      "chipsalliance/chisel",
+      1968816,
+      4855
+    ],
+    [
+      "zio/zio",
+      4263090,
+      4446
+    ],
+    [
+      "JohnSnowLabs/spark-nlp",
+      3990333,
+      4164
+    ],
+    [
+      "databricks/Spark-The-Definitive-Guide",
+      536465,
+      3156
+    ],
+    [
+      "com-lihaoyi/mill",
+      2606925,
+      2810
+    ],
+    [
+      "com-lihaoyi/Ammonite",
+      687213,
+      2628
+    ],
+    [
+      "scalameta/metals",
+      3179532,
+      2350
+    ],
+    [
+      "locationtech/geotrellis",
+      743426,
+      1381
+    ],
+    [
+      "TIBCOSoftware/snappydata",
+      588231,
+      1033
+    ],
+    [
+      "plokhotnyuk/jsoniter-scala",
+      8285296,
+      822
+    ]
+  ]
+}
