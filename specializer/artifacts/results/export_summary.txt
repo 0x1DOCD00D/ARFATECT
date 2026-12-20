@@ -1,0 +1,16 @@
+{
+  "bta-static": 79068,
+  "callfree": 141660,
+  "callfree-normalized-in-T": 141660,
+  "cf-in-T": 144000,
+  "cform-budget": 32,
+  "checked": 576000,
+  "max-growth-x100": 910,
+  "size-cform": 418021,
+  "size-residual": 414177,
+  "specializations": 144000,
+  "undef": 85359,
+  "val": 490641,
+  "with-functions-normalized-in-T": 2174,
+  "with-residual-functions": 2308
+}

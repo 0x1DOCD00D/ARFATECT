@@ -1,0 +1,96 @@
+
+=== 1. source program
+subtotal(cart) = match cart {[] => 0; ((sku :: (q :: [])) :: t) => match (q == 0) {true => subtotal(t); false => ((?price(sku) * q) + subtotal(t))}}
+net(sum) = let p = ?discount(sum, 10) in match (p < 950) {true => p; false => ?voucher(p, 50)}
+checkout(cart, s) = (net(subtotal(cart)) + s)
+main(cart, s) = (checkout(cart, s) <= 950)
+
+=== 2. value-level run with the real environment, s = 30
+result: true
+  e1  env  price("A") = 30
+  e2  env  price("C") = 20
+  e3  code subtotal([]) = 0
+  e4  code subtotal([["C", 20]]) = 400
+  e5  code subtotal([["B", 0], ["C", 20]]) = 400
+  e6  code subtotal([["A", 20], ["B", 0], ["C", 20]]) = 1000
+  e7  env  discount(1000, 10) = 900
+  e8  code net(1000) = 900
+  e9  code checkout([["A", 20], ["B", 0], ["C", 20]], 30) = 930
+
+=== 3. recorded model built from the environment facts of the trace
+priceModel(k0) = match k0 {"A" => 30; "C" => 20}
+
+=== 4. division D1: everything static (closed obligation)
+replay result: true
+  BTA iteration 1 {'subtotal': 'S', 'net': 'S', 'checkout': 'SS', 'main': 'SS', 'priceModel': 'S', 'discountV1': 'SS', 'voucherV1': 'SS'} {'subtotal': 'S', 'net': 'S', 'checkout': 'S', 'main': 'S', 'priceModel': 'S', 'discountV1': 'S', 'voucherV1': 'S'}
+main_0() = true
+
+=== 5. division D5: only s dynamic
+  BTA iteration 1 {'subtotal': 'S', 'net': 'S', 'checkout': 'SD', 'main': 'SD', 'priceModel': 'S', 'discountV1': 'SS', 'voucherV1': 'SS'} {'subtotal': 'S', 'net': 'S', 'checkout': 'S', 'main': 'D', 'priceModel': 'S', 'discountV1': 'S', 'voucherV1': 'S'}
+  BTA iteration 2 {'subtotal': 'S', 'net': 'S', 'checkout': 'SD', 'main': 'SD', 'priceModel': 'S', 'discountV1': 'SS', 'voucherV1': 'SS'} {'subtotal': 'S', 'net': 'S', 'checkout': 'D', 'main': 'D', 'priceModel': 'S', 'discountV1': 'S', 'voucherV1': 'S'}
+  BTA iteration 3 {'subtotal': 'S', 'net': 'S', 'checkout': 'SD', 'main': 'SD', 'priceModel': 'S', 'discountV1': 'SS', 'voucherV1': 'SS'} {'subtotal': 'S', 'net': 'S', 'checkout': 'D', 'main': 'D', 'priceModel': 'S', 'discountV1': 'S', 'voucherV1': 'S'}
+   pending+ main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]')])
+   mark main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]')])
+   emit main_0 main_0(s) = ((900 + s) <= 950)
+residual:
+main_0(s) = ((900 + s) <= 950)
+compressed:
+main_0(s) = ((900 + s) <= 950)
+The Trick over s in 0..100: ('Cond', [(0, 50)])  true for 51 of 101
+
+=== 6. division D2 (RD2): discount is volatile, the rest is stable, s = 30
+  BTA iteration 1 {'subtotal': 'S', 'net': 'S', 'checkout': 'SS', 'main': 'SS', 'priceModel': 'S', 'voucherV1': 'DS'} {'subtotal': 'S', 'net': 'D', 'checkout': 'D', 'main': 'D', 'priceModel': 'S', 'voucherV1': 'D'}
+  BTA iteration 2 {'subtotal': 'S', 'net': 'S', 'checkout': 'SS', 'main': 'SS', 'priceModel': 'S', 'voucherV1': 'DS'} {'subtotal': 'S', 'net': 'D', 'checkout': 'D', 'main': 'D', 'priceModel': 'S', 'voucherV1': 'D'}
+   pending+ main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]'), (1, '30')])
+   mark main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]'), (1, '30')])
+   pending+ voucherV1_0 ('voucherV1', [(1, '50')])
+   emit main_0 main_0() = ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => voucherV1_0(p_1)} + 30) <= 950)
+   mark voucherV1_0 ('voucherV1', [(1, '50')])
+   emit voucherV1_0 voucherV1_0(p) = (p - 50)
+compressed:
+main_0() = ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 30) <= 950)
+continuation form:
+  let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + 30) <= 950); false => (((r_1 - 50) + 30) <= 950)}
+sizes: source closure 45  residual 16  reduce steps 68
+  bind discountV1  residual verdict true   direct true   residual reduce steps 20
+  bind discountV2  residual verdict false  direct false  residual reduce steps 22
+  bind discountV3  residual verdict true   direct true   residual reduce steps 20
+  bind discountV4  residual verdict false  direct false  residual reduce steps 22
+
+=== 7. division D2b: voucher is volatile, discount is stable (hole irrelevance)
+main_0() = true
+holes in the static closure: ['voucher']  holes in the residual: []
+
+=== 8. division D3 (RD3): library holes discount and voucher dynamic, s dynamic
+  BTA iteration 1 {'subtotal': 'S', 'net': 'S', 'checkout': 'SD', 'main': 'SD', 'priceModel': 'S'} {'subtotal': 'S', 'net': 'D', 'checkout': 'D', 'main': 'D', 'priceModel': 'S'}
+  BTA iteration 2 {'subtotal': 'S', 'net': 'S', 'checkout': 'SD', 'main': 'SD', 'priceModel': 'S'} {'subtotal': 'S', 'net': 'D', 'checkout': 'D', 'main': 'D', 'priceModel': 'S'}
+   pending+ main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]')])
+   mark main_0 ('main', [(0, '[["A", 20], ["B", 0], ["C", 20]]')])
+   emit main_0 main_0(s) = ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + s) <= 950)
+compressed:
+main_0(s) = ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + s) <= 950)
+continuation form:
+  let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + s) <= 950); false => let r_2 = ?voucher(r_1, 50) in ((r_2 + s) <= 950)}
+  discountV1  mix-then-bind: ((900 + s) <= 950)               bind-then-mix: ((900 + s) <= 950)               Trick: ('Cond', [(0, 50)])
+  discountV2  mix-then-bind: ((940 + s) <= 950)               bind-then-mix: ((940 + s) <= 950)               Trick: ('Cond', [(0, 10)])
+  discountV3  mix-then-bind: ((900 + s) <= 950)               bind-then-mix: ((900 + s) <= 950)               Trick: ('Cond', [(0, 50)])
+  discountV4  mix-then-bind: ((1050 + s) <= 950)              bind-then-mix: ((1050 + s) <= 950)              Trick: ('Infeasible',)
+
+=== 9. division D4: the price service is dynamic, the cart is static
+main_0() = ((let sum_1 = ((?price("A") * 20) + ((?price("C") * 20) + 0)) in let p_2 = (sum_1 - ((sum_1 * 10) / 100)) in match (p_2 < 950) {true => p_2; false => (p_2 - 50)} + 30) <= 950)
+continuation form:
+  let r_1 = ?price("A") in let r_2 = ?price("C") in let sum_3 = ((r_1 * 20) + ((r_2 * 20) + 0)) in let p_4 = (sum_3 - ((sum_3 * 10) / 100)) in match (p_4 < 950) {true => ((p_4 + 30) <= 950); false => (((p_4 - 50) + 30) <= 950)}
+
+=== 10. the textbook example of Section 12.3: (+ 7 (if (= x 0) 9 13))
+  before: (7 + match (x == 0) {true => 9; false => 13})
+  after:  match (x == 0) {true => 16; false => 20}
+
+=== 11. a static variable under dynamic control: generalization
+lmain_0(t) = match (t >= 50) {true => loyalty_0((t - 50)); false => 0}
+loyalty_0(t) = match (t >= 50) {true => loyalty_1((t - 50)); false => 1}
+loyalty_1(t) = match (t >= 50) {true => loyalty_2((t - 50)); false => 2}
+loyalty_2(t) = match (t >= 50) {true => loyalty_3((t - 50)); false => 3}
+loyalty_3(t) = match (t >= 50) {true => loyalty_4((t - 50), 5); false => 4}
+loyalty_4(t, pts) = match (t >= 50) {true => loyalty_4((t - 50), (pts + 1)); false => pts}
+  generalized: ['loyalty']
+  check: source 4  residual 4

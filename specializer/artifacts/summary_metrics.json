@@ -1,0 +1,422 @@
+{
+  "cform_budget_cases": [
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": -1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 0
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 5
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 4
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 3
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": -2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": -1,
+        "y": 4
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 0,
+        "y": 3
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 2,
+        "y": 1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 5,
+        "y": -2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 591,
+      "raw_cform_nodes": 3415218,
+      "residual_defs": 1,
+      "residual_nodes": 98,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": -1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 0
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x"
+      ],
+      "static_vals": {
+        "x": 5
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 4
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 3
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": 1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "y"
+      ],
+      "static_vals": {
+        "y": -2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": -1,
+        "y": 4
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 0,
+        "y": 3
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 2,
+        "y": 1
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [
+        "x",
+        "y"
+      ],
+      "static_vals": {
+        "x": 5,
+        "y": -2
+      },
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    },
+    {
+      "program_id": 1928,
+      "raw_cform_nodes": 2295474,
+      "residual_defs": 1,
+      "residual_nodes": 96,
+      "static_params": [],
+      "static_vals": {},
+      "variant": "half"
+    }
+  ],
+  "n_programs": 3000,
+  "seed": 20261213,
+  "stats": {
+    "bta-static": 79068,
+    "callfree": 141660,
+    "callfree-normalized-in-T": 141660,
+    "cf-in-T": 144000,
+    "cform-budget": 32,
+    "checked": 576000,
+    "max-growth-x100": 910,
+    "size-cform": 418021,
+    "size-residual": 414177,
+    "specializations": 144000,
+    "undef": 85359,
+    "val": 490641,
+    "with-functions-normalized-in-T": 2174,
+    "with-residual-functions": 2308
+  }
+}
