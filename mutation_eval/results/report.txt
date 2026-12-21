@@ -1,0 +1,19 @@
+ARFATECT Mutation & TLP Evaluation (300 random Scala 3 VLPs, seed=20261220)
+Compiler: Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL
+VLP compile: 5.85s | JVM execution (2700 runs): 0.31s | LibRef probes: 9.01s | LibMut probes: 19.97s
+Positive summon checks passed: 2000/2000 (0 failures) | LibRef SAT: 300/300 | False passes on mutants: 0
+
+Stratum              | C/NoH  | O/NoH  | C/Hole | O/RTLO | RefSAT | Nodes(CH->RTLO) | Shrink | Reg(Ref/Unk/FP) | sec(O/NoH->RTLO)
+----------------------------------------------------------------------------------------------------------------------------------------
+M0_pure              | 50/50  | 50/50  | 50/50  | 50/50  | 50/50  | 106->50         |  53.5% | 50(50/ 0/0)     | 1.81->1.66s
+M1_local_ssa         | 50/50  | 50/50  | 50/50  | 50/50  | 50/50  | 128->68         |  47.5% | 49(49/ 0/0)     | 1.80->1.71s
+M2_global_state      | 50/50  | 50/50  | 50/50  | 50/50  | 50/50  | 143->44         |  69.6% | 50(50/ 0/0)     | 1.86->1.68s
+M3_mutable_array     | 50/50  | 50/50  | 50/50  | 50/50  | 50/50  | 171->56         |  67.0% | 50(50/ 0/0)     | 2.16->2.13s
+M4a_upstream_shell   | 0/50   | 0/50   | 50/50  | 50/50  | 50/50  | 62->49          |  21.0% | 50(50/ 0/0)     | N/A ->1.74s
+M4b_downstream_sink  | 0/50   | 0/50   | 50/50  | 50/50  | 50/50  | 99->41          |  58.6% | 50( 0/50/0)     | N/A ->1.70s
+
+M3 Array Size Scaling (McCarthy Sparse Write-Log vs. Array Length N):
+  N =   32 (n=13): Open/No-Hole median = 168 nodes (1.46s), RTLO median = 57 nodes (1.20s)
+  N =  128 (n=13): Open/No-Hole median = 163 nodes (1.50s), RTLO median = 50 nodes (1.20s)
+  N =  512 (n=12): Open/No-Hole median = 165.0 nodes (1.41s), RTLO median = 58.5 nodes (1.21s)
+  N = 1000 (n=12): Open/No-Hole median = 161.5 nodes (1.43s), RTLO median = 57.0 nodes (1.19s)

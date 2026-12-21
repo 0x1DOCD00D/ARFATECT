@@ -1,0 +1,11 @@
+package arfatect.mut.refprobe.M4a_upstream_shell
+
+import scala.compiletime.ops.int.*
+import scala.compiletime.ops.any.{==, !=}
+import scala.compiletime.ops.boolean.{&&, ||, !}
+import arfatect.mut.common.*
+
+object MutProg0246_RefCheck:
+  import arfatect.mut.oh.M4a_upstream_shell.MutProg0246_OpenHolesRTLO.Rtlo
+  type LibRef[U <: Int] = ((((SafeMod[((U * 2) + 8), 5] * 3) + 2) + 9) - 9)
+  val refCheck0 = summon[Rtlo[LibRef, (-4)] =:= 29]
