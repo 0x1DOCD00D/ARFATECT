@@ -1,0 +1,65 @@
+=== 1. selection by hole irrelevance (current library: discountV1, voucherV1)
+obligation changed functions      decision   steps     residual with exactly the changed functions dynamic
+Closed0   {discount}             check      68        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 0) <= 950)
+Closed0   {voucher}              skip       69        true
+Closed0   {discount, voucher}    check      65        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + 0) <= 950)
+Closed1   {discount}             check      68        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 10) <= 950)
+Closed1   {voucher}              skip       69        true
+Closed1   {discount, voucher}    check      65        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + 10) <= 950)
+Closed2   {discount}             check      68        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 30) <= 950)
+Closed2   {voucher}              skip       69        true
+Closed2   {discount, voucher}    check      65        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + 30) <= 950)
+Closed3   {discount}             check      68        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 40) <= 950)
+Closed3   {voucher}              skip       69        true
+Closed3   {discount, voucher}    check      65        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + 40) <= 950)
+Closed4   {discount}             check      68        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} + 50) <= 950)
+Closed4   {voucher}              skip       69        true
+Closed4   {discount, voucher}    check      65        ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} + 50) <= 950)
+ViaAlias  {discount}             check      19        (let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (p_1 - 50)} == 900)
+ViaAlias  {voucher}              skip       20        true
+ViaAlias  {discount, voucher}    check      16        (let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => ?voucher(p_1, 50)} == 900)
+selected for change of {discount}: 6 of 6
+selected for change of {discount, voucher}: 6 of 6
+selected for change of {voucher}: 0 of 6
+
+=== 2. staged composition: the residual for a change set from the residual for the volatile set
+s = 30  R_V (continuation form, 22 nodes, 65 reduce steps from the full program):
+   let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + 30) <= 950); false => let r_2 = ?voucher(r_1, 50) in ((r_2 + 30) <= 950)}
+   changed {voucher}: staged 20  steps, direct 69  steps, alpha-equal continuation forms: True
+      staged: true
+   changed {discount}: staged 25  steps, direct 68  steps, alpha-equal continuation forms: False
+      staged: let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 30) <= 950); false => let b2 = (b1 - 50) in ((b2 + 30) <= 950)}
+      direct: let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 30) <= 950); false => (((b1 - 50) + 30) <= 950)}
+      values under candidate bindings (staged, direct): discountV1: true/true, discountV2: false/false, discountV3: true/true, discountV4: false/false
+s = 50  R_V (continuation form, 22 nodes, 65 reduce steps from the full program):
+   let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + 50) <= 950); false => let r_2 = ?voucher(r_1, 50) in ((r_2 + 50) <= 950)}
+   changed {voucher}: staged 20  steps, direct 69  steps, alpha-equal continuation forms: True
+      staged: true
+   changed {discount}: staged 25  steps, direct 68  steps, alpha-equal continuation forms: False
+      staged: let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 50) <= 950); false => let b2 = (b1 - 50) in ((b2 + 50) <= 950)}
+      direct: let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 50) <= 950); false => (((b1 - 50) + 50) <= 950)}
+      values under candidate bindings (staged, direct): discountV1: true/true, discountV2: false/false, discountV3: true/true, discountV4: false/false
+
+=== 3. cutoff by residual equality: a static function is refactored (discountV1 -> discountV3)
+D1 (closed, s = 30)    V1: true                   V3: true                   equal: True  | V2: false                  equal to V1: False
+D5 (s dynamic)         V1: ((900 + s) <= 950)     V3: ((900 + s) <= 950)     equal: True  | V2: ((940 + s) <= 950)     equal to V1: False
+
+=== 4. a static function is edited (voucherV1 -> p - v - 1) in division D2 (discount dynamic)
+before  let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 30) <= 950); false => (((b1 - 50) + 30) <= 950)}
+after   let b1 = ?discount(1000, 10) in match (b1 < 950) {true => ((b1 + 30) <= 950); false => ((((b1 - 50) - 1) + 30) <= 950)}
+
+=== 5. a static client function is edited (subtotal: factors commuted), division with both library holes dynamic
+s = 0   re-specialization 65 reduce steps; residual alpha-equal to the old one: True
+s = 10  re-specialization 65 reduce steps; residual alpha-equal to the old one: True
+s = 30  re-specialization 65 reduce steps; residual alpha-equal to the old one: True
+s = 40  re-specialization 65 reduce steps; residual alpha-equal to the old one: True
+s = 50  re-specialization 65 reduce steps; residual alpha-equal to the old one: True
+
+=== 6. the twenty code-fact obligations of the sbt project under the same client edit
+20 code-fact obligations; residual is the constant true before and after the edit for 20 of them; 940 reduce steps in total
+
+=== 7. Algorithm ValidateChange on the 26 obligations of the sbt project and its four edits
+Voucher edited         {'irrelevant': 6, 'not reached (closure)': 20}   verdicts that are no longer true: none
+Discount made faulty   {'check': 6, 'not reached (closure)': 20}   verdicts that are no longer true: Closed2=false, Closed3=false, Closed4=false, ViaAlias=false
+Discount refactored    {'check': 6, 'not reached (closure)': 20}   verdicts that are no longer true: none
+Subtotal edited        {'cutoff': 25, 'not reached (closure)': 1}   verdicts that are no longer true: none

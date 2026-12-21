@@ -4,7 +4,7 @@ Automatically Rewriting Functional Applications with Type Entailment for Compile
 
 ## Repository Layout
 
-- `specializer/`: Reference Python implementation (`refspec.py`), randomized differential property tests (`selftest.py`, `cformcheck.py`), Scala 3 type-level emitters (`emit.py`, `emit_rd3.py`), generated Scala 3 test suites (`scala/`), scaling benchmarks (`scale.py`, `scale2.py`), and a 35-unit `sbt` incremental compilation project (`sbt/`).
+- `specializer/`: Reference Python implementation (`refspec.py`), randomized differential property tests (`selftest.py`, `cformcheck.py`), artifact exporter (`export_artifacts.py`), Scala 3 type-level emitters (`emit.py`, `emit_rd3.py`), generated Scala 3 test suites (`scala/`), scaling benchmarks (`scale.py`, `scale2.py`), a 35-unit `sbt` incremental compilation project (`sbt/`), and all 3,000 synthesized programs, 144,000 intermediate specialization records, and verification outputs (`artifacts/`).
 - `census/`: Empirical Scala mutation and pure-core census across 169 public GitHub Scala repositories (`analyze_census.py`, `run_100plus_census.py`, `build_excel_report.py`), raw JSON/CSV results, and the multi-sheet analytical workbook (`ARFATECT_GitHub_Scala_Census_169_Repos.xlsx`).
 
 ## Quick Start
