@@ -1,0 +1,14 @@
+{
+  "n_programs": 3000,
+  "seed": 20261213,
+  "batches": 30,
+  "closed_summon_checks": 7740,
+  "rtlo_summon_checks": 10275,
+  "total_summon_checks": 18015,
+  "compiled": true,
+  "scalac_version": "Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL",
+  "passed_batches": 30,
+  "failed_file_count": 0,
+  "passed_file_count": 3000,
+  "total_seconds": 105.91
+}

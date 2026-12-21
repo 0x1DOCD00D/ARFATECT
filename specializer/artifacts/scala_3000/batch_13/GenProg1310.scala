@@ -1,0 +1,29 @@
+package arfatect.gen.batch13
+
+import scala.compiletime.ops.int.*
+import scala.compiletime.ops.any.{==, !=}
+import scala.compiletime.ops.boolean.{&&, ||, !}
+
+object GenProg1310:
+  // Value-level Scala 3 program (VLP)
+  def h1model(x: Int): Int = x match { case -2 => 1; case -1 => -2; case 0 => -3; case 1 => -2; case 2 => 1; case 3 => 6; case _ => throw new MatchError(x) }
+  def h2impl(a: Int, b: Int): Int = a * 3 - b
+  def f0(n: Int, a: Int): Int = ((n <= 0) match { case true => a; case false => f0((n - 1), a) })
+  def f1(x: Int, y: Int): Int = 7
+  def f2(x: Int, y: Int): Int = f0(((0 / 7) - y), y)
+  def f3(x: Int, y: Int): Int = ((y - 7) / ((2 % 0) % ((-2) match { case 0 => 3; case 1 => (-2); case w387 => 0 })))
+
+  // Type-level Scala 3 program (open TLP + specialized RTLO)
+  final class NoValue
+  type Stuck[X] <: Int = X match { case NoValue => Nothing }
+  type SafeDiv[A <: Int, B <: Int] <: Int = (B == 0) match { case true => Stuck[0]; case false => A / B }
+  type SafeMod[A <: Int, B <: Int] <: Int = (B == 0) match { case true => Stuck[0]; case false => A % B }
+  type F0[N <: Int, A <: Int] <: Int = (N <= 0) match { case true => A; case false => F0[(N - 1), A] }
+  type F1[X <: Int, Y <: Int] = 7
+  type F2[X <: Int, Y <: Int] = F0[(SafeDiv[0, 7] - Y), Y]
+  type F3[X <: Int, Y <: Int] = SafeDiv[(Y - 7), SafeMod[SafeMod[2, 0], (Tuple1[(-2)] match { case Tuple1[0] => 3; case Tuple1[1] => (-2); case Tuple1[w387] => 0 })]]
+  type H1model[K0 <: Int] <: Int = K0 match { case (-2) => 1; case (-1) => (-2); case 0 => (-3); case 1 => (-2); case 2 => 1; case 3 => 6 }
+  type H2impl[A <: Int, B <: Int] = ((A * 3) - B)
+  type Resf3_0[Y <: Int] = SafeDiv[(Y - 7), SafeMod[SafeMod[2, 0], 0]]
+  
+  // Compile-time obligations (closed TLP + specialized RTLO)
