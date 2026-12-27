@@ -4,6 +4,8 @@ This directory contains an expanded **ARFATECT RD1** compiler type-system testin
 
 For the full experimental methodology, compiler-phase forensics (`-Vprint:patternMatcher,erasure`, `tpd.isInstance`), minimal code snippets, verified outputs, and excluded non-bugs, see [`EXPERIMENTS_AND_BUGS.md`](EXPERIMENTS_AND_BUGS.md).
 
+> **Provenance Note:** The 2,506 checks in `run_rd1_fuzzer.py` are generated from parameterized paired VLP/TLP templates (`F1`, `F4`) and direct Scala 3 type-system harnesses (`F2`, `F3`, `F5`, `F6`) rather than translated by `specializer/refspec.py`. For a **genuine, air-gapped end-to-end automated VLP-source-to-TLP translator** (`200` standalone VLP `.scala` files → `2,920` auto-translated `K1`/`K2`/`K4`/`K5` checks reproducing **`Bug01`, `Bug03`, `Bug04`, `Bug05`, `Bug07`** with `0/640` control-suite discrepancies), see [`e2e_translator/`](e2e_translator/README.md) and [`EXPERIMENTS_AND_BUGS.md`](EXPERIMENTS_AND_BUGS.md) §8.
+
 ## Summary of Results (`Scala 3.10.1`, Seed `42`)
 
 | Family | Checks | Discrepancies | Bugs Triggered | Runtime |
