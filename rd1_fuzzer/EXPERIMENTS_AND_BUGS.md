@@ -11,7 +11,7 @@ To evaluate ARFATECT's Research Direction 1 (RD1: execution-backed differential 
 > - **`Bug01` and `Bug07`** were found by **paired VLP + TLP/`inline` templates** that simultaneously emit a VLP expression and its matching `compiletime.ops` or `inline match` counterpart (mirroring what an extended VLP→TLP translator emits, but generated as paired templates rather than parsed from standalone VLPs).
 > - **`Bug02`, `Bug03`, `Bug04`, `Bug05`, `Bug06`, and `Bug08`** were found by **direct Scala 3 type-system / singleton / dependent match-type / `NamedTuple` harnesses** probing language features beyond `specializer/refspec.py`.
 >
-> Consequently, these results establish that expanding RD1 beyond small `Int` arithmetic exposes genuine, zero-warning Scala 3.10.1 defects; end-to-end automated VLP-source-to-TLP translation is evaluated separately.
+> Consequently, the template-based suite establishes that expanding RD1 beyond small `Int` arithmetic exposes genuine, zero-warning Scala 3.10.1 defects across 5 compiler root causes. **Section 8** then evaluates a genuine, air-gapped **end-to-end automated VLP-source-to-TLP translator** (`e2e_translator/`), confirming that **5 of the 8 bugs (`Bug01`, `Bug03`, `Bug04`, `Bug05`, `Bug07`) across 3 distinct root causes (`RC1`, `RC2`, `RC4`)** are reproduced automatically from randomly generated standalone Scala 3 VLP `.scala` files.
 
 ---
 
@@ -72,13 +72,13 @@ All **8 standalone minimal reproducers** compile with **exit code 0 and 0 warnin
 
 To avoid inflating bug counts across shared compiler defects, Table 1 groups all 8 confirmed bugs under their **5 distinct compiler root causes (`RC1`–`RC5`)**:
 
-| Root Cause | Compiler Mechanism / Subsystem | Confirmed Bugs | Discovery Harness | Severity | Compiles `-Wall -Werror` |
-|---|---|---|---|---|---|
-| `RC1_OpsAnyNaN` | `scala.compiletime.ops.any` folds `==`/`!=` via structural `Constant.equals` instead of IEEE-754 / Scala `==` | `Bug01` | Paired VLP/TLP template (`F1`) | High (Silent type-level mis-reduction) | Yes (0 warnings) |
-| `RC2_TpdIsInstanceSingleton` | `dotty.tools.dotc.ast.tpd.isInstance` lowers non-`Object`-bounded and primitive `SingletonType` tests to `singleton(tp).equal(tree)` without class guard or bitwise float check | `Bug02`, `Bug03`, `Bug04`, `Bug05` | Direct singleton / match-type harness (`F2`) | Critical (Soundness holes: `ClassCastException`, opaque breach, silent sign flip) | Yes (0 warnings) |
-| `RC3_NullSingletonDisjointness` | SIP-56 match-type disjointness deems unrelated final-class singletons disjoint despite `Null` inhabiting both under default Scala 3, while `tpd.isInstance` emits `x eq a` without a non-null guard | `Bug06` | Direct SIP-56 / `Null` harness (`F3`) | Critical (Soundness hole: `ClassCastException`) | Yes (0 warnings; blocked by `-Yexplicit-nulls`) |
-| `RC4_InlinerConstantMatch` | `Inliner` evaluates constant patterns in `inline match` via type-level `Constant.equals` instead of runtime `==` semantics | `Bug07` | Paired VLP/`inline match` template (`F4`) | High (Semantic divergence between `inline match` and `match`) | Yes (0 warnings) |
-| `RC5_NamedTupleValidation` | `NamedTuple[N, V](v)` accepts duplicate field names and mismatched name/value arities; field selection scans left-to-right while pattern destructuring resolves last-write-wins | `Bug08` | Direct `NamedTuple` harness (`F5`) | Medium–High (Spec violation & select-vs-pattern conflict) | Yes (0 warnings) |
+| Root Cause | Compiler Mechanism / Subsystem | Confirmed Bugs | Discovery Harness | Reproduced E2E (`e2e_translator/`)? | Severity | Compiles `-Wall -Werror` |
+|---|---|---|---|---|---|---|
+| `RC1_OpsAnyNaN` | `scala.compiletime.ops.any` folds `==`/`!=` via structural `Constant.equals` instead of IEEE-754 / Scala `==` | `Bug01` | Paired VLP/TLP template (`F1`) | **Yes** (`80` `K1`/`K2` hits; `VLP_0002`) | High (Silent type-level mis-reduction) | Yes (0 warnings) |
+| `RC2_TpdIsInstanceSingleton` | `dotty.tools.dotc.ast.tpd.isInstance` lowers non-`Object`-bounded and primitive `SingletonType` tests to `singleton(tp).equal(tree)` without class guard or bitwise float check | `Bug02`, `Bug03`, `Bug04`, `Bug05` | Direct singleton / match-type harness (`F2`) | **`Bug03`, `Bug04`, `Bug05`: Yes** (`158` `K5` `ClassCastException` hits + `336` `K1`/`K2` hits; `VLP_0051`, `VLP_0096`); **`Bug02`: No** (requires generic/`opaque` feature harness) | Critical (Soundness holes: `ClassCastException`, opaque breach, silent sign flip) | Yes (0 warnings) |
+| `RC3_NullSingletonDisjointness` | SIP-56 match-type disjointness deems unrelated final-class singletons disjoint despite `Null` inhabiting both under default Scala 3, while `tpd.isInstance` emits `x eq a` without a non-null guard | `Bug06` | Direct SIP-56 / `Null` harness (`F3`) | **No** (requires `null` reference-singleton feature harness) | Critical (Soundness hole: `ClassCastException`) | Yes (0 warnings; blocked by `-Yexplicit-nulls`) |
+| `RC4_InlinerConstantMatch` | `Inliner` evaluates constant patterns in `inline match` via type-level `Constant.equals` instead of runtime `==` semantics | `Bug07` | Paired VLP/`inline match` template (`F4`) | **Yes** (`157` `K4` hits; `VLP_0051`, `VLP_0096`, plus `CNaN` vs. `0.0/0.0` sub-finding on `VLP_0054`) | High (Semantic divergence between `inline match` and `match`) | Yes (0 warnings) |
+| `RC5_NamedTupleValidation` | `NamedTuple[N, V](v)` accepts duplicate field names and mismatched name/value arities; field selection scans left-to-right while pattern destructuring resolves last-write-wins | `Bug08` | Direct `NamedTuple` harness (`F5`) | **No** (requires `NamedTuple` feature harness) | Medium–High (Spec violation & select-vs-pattern conflict) | Yes (0 warnings) |
 
 ---
 
@@ -505,7 +505,89 @@ scala -cp /tmp/rd1_out -M Bug04_SignedZeroMatchTypeSoundness -- signflip
 
 - `rd1_fuzzer/EXPERIMENTS_AND_BUGS.md` — This full technical report.
 - `rd1_fuzzer/README.md` — Quick-start summary.
-- `rd1_fuzzer/run_rd1_fuzzer.py` — Deterministic 6-family fuzzer and reproducer verifier.
+- `rd1_fuzzer/run_rd1_fuzzer.py` — Deterministic 6-family template/harness fuzzer and reproducer verifier.
 - `rd1_fuzzer/reproducers/Bug01_*.scala` … `Bug08_*.scala` — 8 minimal standalone `-Wall -Werror` reproducers.
 - `rd1_fuzzer/results/rd1_fuzzer_report.json` — Complete structured JSON log of all 2,506 checks, sample bug hits, and reproducer exit codes/traces.
 - `rd1_fuzzer/results/rd1_family_summary.csv` — Per-family check counts, discrepancy counts, triggered bugs, and runtimes.
+- `rd1_fuzzer/e2e_translator/` — Air-gapped end-to-end VLP-source-to-TLP translator (`vlp_ast.py`, `vlp_generator.py`, `tlp_translator.py`, `run_e2e_fuzzer.py`), 200 standalone generated VLPs (`generated/vlp/`), 200 automatically translated TLPs (`generated/tlp/`), and full results (`results/e2e_report.json`, `results/e2e_discrepancies.csv`).
+
+---
+
+## 8. End-to-End Automated VLP-to-TLP Translation Study (`e2e_translator/`)
+
+To test whether compiler bugs can be discovered **strictly through automated VLP→TLP translation** without hand-crafted paired templates, we implemented an air-gapped source-to-source pipeline in `rd1_fuzzer/e2e_translator/`:
+
+1. **Pure VLP Generation (`vlp_generator.py`):** Emits **200 standalone, runnable Scala 3 VLP files** (`generated/vlp/VLP_0001.scala`–`VLP_0200.scala`) across five categories (`arith_cmp`, `match_float`, `match_cross_numeric`, `match_int_str_bool`, `nested_expr_stress`). Generated VLPs contain zero `scala.compiletime`, match-type, `inline`, or singleton-type constructs.
+2. **Air-Gapped Parsing (`vlp_ast.py`):** Reads each `.scala` VLP file back from disk using a recursive-descent Scala 3 VLP parser (`parse_vlp_scala`) before any translation runs.
+3. **General Automated Translation (`tlp_translator.py`):** Mechanically lowers every parsed VLP AST—with zero bug-specific rules and zero `asInstanceOf` casts—into `generated/tlp/TLP_VLP_XXXX.scala` across four compiler boundaries:
+   - **`K1`:** Closed match types + `scala.compiletime.ops.{int,long,float,double,string,boolean,any}` evaluated via `constValue`;
+   - **`K2`:** Higher-kinded type lambda (`[P_x <: T] =>> ComputeK1[P_x]`) applied through `ApplyK2`;
+   - **`K4`:** `transparent inline def` lowering (`inline val`, `inline if`, `inline match`);
+   - **`K5`:** For all 130 parameter-matching VLPs, a dependent match-type witness (`type MatchK5[X <: T] <: BranchRes`) with branch-provenance case classes (`Br0`..`BrK`) and typed singleton patterns (`case _: <lit>`).
+4. **Live JVM Oracle (`run_e2e_fuzzer.py`):** Executes all 200 untouched VLPs on the JVM (`800` oracle evaluations), compiles and executes all 200 auto-translated TLPs under `scalac 3.10.1` (`2,920` checks), and verifies representative translated witness files under `scalac -Wall -Werror`.
+
+### 8.1 Measured End-to-End Results (`Scala 3.10.1`, `--count 200 --seed 42`)
+
+| VLP Category | Standalone VLPs | Translated TLP Checks | Discrepancies | Notes |
+|---|---:|---:|---:|---|
+| `arith_cmp` | 50 | 600 | 60 | `Bug01` (`ops.any.==`/`!=` on `Double`/`Float` `NaN`) |
+| `match_float` | 45 | 720 | 261 | `Bug04` (signed zero), `Bug05` (`NaN`), `Bug07` (`inline match`) |
+| `match_cross_numeric` | 45 | 720 | 360 | `Bug03` (cross-numeric `K1`/`K2` + `K5` `ClassCastException`), `Bug07` (`inline match`) |
+| `match_int_str_bool` | 40 | 640 | 0 | Control suite: 100% agreement across `K1`, `K2`, `K4`, `K5`, and JVM |
+| `nested_expr_stress` | 20 | 240 | 50 | `Bug01` (inside `val`/`if`) + `Bug04`/`Bug07` (nested `match`) |
+| **Total** | **200** | **2,920** | **731** | **Total time: 30.28 s** (`10.20 s` VLP JVM + `20.08 s` TLP) |
+
+| Boundary | Checks | Discrepancies | Highlights |
+|---|---:|---:|---|
+| `K1` (Closed Match Type + `ops`) | 800 | 208 | Catches `Bug01`, plus match-type divergence vs. JVM `match` on `-0.0`, `NaN`, and cross-numeric literals |
+| `K2` (HKT Type Lambda) | 800 | 208 | `K1 != K2: 0` (consistent with `K1`) |
+| `K4` (`inline def` / `inline match`) | 800 | 157 | Catches `Bug07`; **`51` internal `K1 != K4` metamorphic splits** (e.g., `K1` says `NaN == NaN` is `true` while `K4` says `false`) |
+| `K5` (Dependent Match-Type Witness) | 520 | 158 | **158 zero-warning, zero-cast `ClassCastException` crashes** (`90` cross-numeric, `34` signed-zero, `34` `NaN`) |
+
+### 8.2 Representative Auto-Translated Witness Pairs (All 10/10 `-Wall -Werror` Clean)
+
+| Witness Class | Hits | Witness VLP | `-Wall -Werror` | Auto-Translated TLP Output vs. Untouched VLP (JVM) |
+|---|---:|---|---|---|
+| `Bug01_K1K2_OpsAny_NaN_MisReduction` | 80 | `VLP_0002` (call 0) | `rc=0` | `TLP(K1)=true(Boolean)` vs. `VLP(JVM)=false(Boolean)` |
+| `Bug03_K1K2_CrossNumeric_MatchType_Divergence` | 180 | `VLP_0096` (call 1) | `rc=0` | `TLP(K1)=26(Integer)` vs. `VLP(JVM)=10(Integer)` |
+| `Bug03_K5_CrossNumeric_Singleton_CCE` | 90 | `VLP_0096` (call 1) | `rc=0` | `ClassCastException: java.lang.Long cannot be cast to class java.lang.Integer` |
+| `Bug04_K1K2_SignedZero_MatchType_Divergence` | 88 | `VLP_0051` (call 1) | `rc=0` | `TLP(K1)=53(Integer)` vs. `VLP(JVM)=30(Integer)` |
+| `Bug04_K5_SignedZero_MatchType_CCE` | 34 | `VLP_0051` (call 1) | `rc=0` | `ClassCastException: TLP_VLP_0051$Br1 cannot be cast to class TLP_VLP_0051$Br2` |
+| `Bug05_K1K2_NaN_MatchType_Divergence` | 68 | `VLP_0051` (call 0) | `rc=0` | `TLP(K1)=19(Integer)` vs. `VLP(JVM)=53(Integer)` |
+| `Bug05_K5_NaN_MatchType_CCE` | 34 | `VLP_0051` (call 0) | `rc=0` | `ClassCastException: TLP_VLP_0051$Br2 cannot be cast to class TLP_VLP_0051$Br0` |
+| `Bug07_K4_InlineMatch_CrossNumeric_Divergence` | 90 | `VLP_0096` (call 1) | `rc=0` | `TLP(K4)=26(Integer)` vs. `VLP(JVM)=10(Integer)` |
+| `Bug07_K4_InlineMatch_NaN_Divergence` | 23 | `VLP_0051` (call 0) | `rc=0` | `TLP(K4)=19(Integer)` vs. `VLP(JVM)=53(Integer)` |
+| `Bug07_K4_InlineMatch_SignedZero_Divergence` | 44 | `VLP_0051` (call 1) | `rc=0` | `TLP(K4)=53(Integer)` vs. `VLP(JVM)=30(Integer)` |
+
+#### Example Auto-Translated Pair (`VLP_0002.scala` → `TLP_VLP_0002.scala`)
+
+Untouched generated VLP (`generated/vlp/VLP_0002.scala`):
+```scala
+def compute(a: Float, b: Float): Boolean = {
+  val t0: Float = (a / b)
+  val t1: Float = (a / b)
+  (t0 == t1)
+}
+// Live JVM on compute(0.0f, 0.0f): false
+```
+
+Mechanically translated TLP (`generated/tlp/TLP_VLP_0002.scala`, `-Wall -Werror` clean):
+```scala
+type ComputeK1[P_a <: Float, P_b <: Float] =
+  scala.compiletime.ops.any.`==`[
+    scala.compiletime.ops.float.`/`[P_a, P_b],
+    scala.compiletime.ops.float.`/`[P_a, P_b]
+  ]
+// constValue[ComputeK1[0.0f, 0.0f]]: true  (while K4 computeK4(0.0f, 0.0f) returns false!)
+```
+
+### 8.3 Additional Sub-Finding Surfaced by Automated Translation (`VLP_0054`)
+
+Automated end-to-end translation also exposed a referential-transparency anomaly inside `Bug07` (`RC4_InlinerConstantMatch`) on `VLP_0054.scala`: when `final val CNaN: Double = (0.0 / 0.0)` carries an explicit `: Double` type annotation, `inline x match { case CNaN => 15; case 0.0 => 35; case _ => 47 }` evaluates **`computeK4(CNaN)` to `15`** (matching `case CNaN`) while evaluating **`computeK4((0.0 / 0.0))` to `47`** (falling through to `case _`), whereas runtime `match` returns `47` for both calls.
+
+### 8.4 Reproducing the End-to-End Translator Study
+
+```bash
+cd rd1_fuzzer/e2e_translator
+python3 run_e2e_fuzzer.py --count 200 --seed 42
+```

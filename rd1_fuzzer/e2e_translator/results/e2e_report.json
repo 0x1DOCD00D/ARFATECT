@@ -1,0 +1,193 @@
+{
+  "compiler_version": "Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL",
+  "seed": 42,
+  "vlp_program_count": 200,
+  "vlp_oracle_evaluations": 800,
+  "total_tlp_checks": 2920,
+  "total_discrepancies": 731,
+  "k1_vs_k2_internal_splits": 0,
+  "k1_vs_k4_internal_splits": 51,
+  "vlp_elapsed_sec": 10.2,
+  "tlp_elapsed_sec": 20.08,
+  "per_category": {
+    "arith_cmp": {
+      "vlps": 50,
+      "checks": 600,
+      "discrepancies": 60
+    },
+    "match_float": {
+      "vlps": 45,
+      "checks": 720,
+      "discrepancies": 261
+    },
+    "match_cross_numeric": {
+      "vlps": 45,
+      "checks": 720,
+      "discrepancies": 360
+    },
+    "match_int_str_bool": {
+      "vlps": 40,
+      "checks": 640,
+      "discrepancies": 0
+    },
+    "nested_expr_stress": {
+      "vlps": 20,
+      "checks": 240,
+      "discrepancies": 50
+    }
+  },
+  "per_boundary": {
+    "K1": {
+      "checks": 800,
+      "discrepancies": 208
+    },
+    "K2": {
+      "checks": 800,
+      "discrepancies": 208
+    },
+    "K4": {
+      "checks": 800,
+      "discrepancies": 157
+    },
+    "K5": {
+      "checks": 520,
+      "discrepancies": 158
+    }
+  },
+  "bug_class_counts": {
+    "Bug01_K1K2_OpsAny_NaN_MisReduction": 80,
+    "Bug05_K1K2_NaN_MatchType_Divergence": 68,
+    "Bug07_K4_InlineMatch_NaN_Divergence": 23,
+    "Bug05_K5_NaN_MatchType_CCE": 34,
+    "Bug04_K1K2_SignedZero_MatchType_Divergence": 88,
+    "Bug07_K4_InlineMatch_SignedZero_Divergence": 44,
+    "Bug04_K5_SignedZero_MatchType_CCE": 34,
+    "Bug03_K1K2_CrossNumeric_MatchType_Divergence": 180,
+    "Bug07_K4_InlineMatch_CrossNumeric_Divergence": 90,
+    "Bug03_K5_CrossNumeric_Singleton_CCE": 90
+  },
+  "witness_wall_werror_rc": {
+    "Bug01_K1K2_OpsAny_NaN_MisReduction": 0,
+    "Bug03_K1K2_CrossNumeric_MatchType_Divergence": 0,
+    "Bug03_K5_CrossNumeric_Singleton_CCE": 0,
+    "Bug04_K1K2_SignedZero_MatchType_Divergence": 0,
+    "Bug04_K5_SignedZero_MatchType_CCE": 0,
+    "Bug05_K1K2_NaN_MatchType_Divergence": 0,
+    "Bug05_K5_NaN_MatchType_CCE": 0,
+    "Bug07_K4_InlineMatch_CrossNumeric_Divergence": 0,
+    "Bug07_K4_InlineMatch_NaN_Divergence": 0,
+    "Bug07_K4_InlineMatch_SignedZero_Divergence": 0
+  },
+  "witnesses": {
+    "Bug01_K1K2_OpsAny_NaN_MisReduction": {
+      "prog_id": "VLP_0002",
+      "category": "arith_cmp",
+      "boundary": "K1",
+      "call_idx": 0,
+      "bug_class": "Bug01_K1K2_OpsAny_NaN_MisReduction",
+      "tlp_output": "true(Boolean)",
+      "vlp_oracle": "false(Boolean)",
+      "vlp_file": "generated/vlp/VLP_0002.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0002.scala"
+    },
+    "Bug05_K1K2_NaN_MatchType_Divergence": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K1",
+      "call_idx": 0,
+      "bug_class": "Bug05_K1K2_NaN_MatchType_Divergence",
+      "tlp_output": "19(Integer)",
+      "vlp_oracle": "53(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug07_K4_InlineMatch_NaN_Divergence": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K4",
+      "call_idx": 0,
+      "bug_class": "Bug07_K4_InlineMatch_NaN_Divergence",
+      "tlp_output": "19(Integer)",
+      "vlp_oracle": "53(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug05_K5_NaN_MatchType_CCE": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K5_CCE",
+      "call_idx": 0,
+      "bug_class": "Bug05_K5_NaN_MatchType_CCE",
+      "tlp_output": "class TLP_VLP_0051$Br2 cannot be cast to class TLP_VLP_0051$Br0 (TLP_VLP_0051$Br2 and TLP_VLP_0051$Br0 are in unnamed module of loader 'app')",
+      "vlp_oracle": "53(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug04_K1K2_SignedZero_MatchType_Divergence": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K1",
+      "call_idx": 1,
+      "bug_class": "Bug04_K1K2_SignedZero_MatchType_Divergence",
+      "tlp_output": "53(Integer)",
+      "vlp_oracle": "30(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug07_K4_InlineMatch_SignedZero_Divergence": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K4",
+      "call_idx": 1,
+      "bug_class": "Bug07_K4_InlineMatch_SignedZero_Divergence",
+      "tlp_output": "53(Integer)",
+      "vlp_oracle": "30(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug04_K5_SignedZero_MatchType_CCE": {
+      "prog_id": "VLP_0051",
+      "category": "match_float",
+      "boundary": "K5_CCE",
+      "call_idx": 1,
+      "bug_class": "Bug04_K5_SignedZero_MatchType_CCE",
+      "tlp_output": "class TLP_VLP_0051$Br1 cannot be cast to class TLP_VLP_0051$Br2 (TLP_VLP_0051$Br1 and TLP_VLP_0051$Br2 are in unnamed module of loader 'app')",
+      "vlp_oracle": "30(Integer)",
+      "vlp_file": "generated/vlp/VLP_0051.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0051.scala"
+    },
+    "Bug03_K1K2_CrossNumeric_MatchType_Divergence": {
+      "prog_id": "VLP_0096",
+      "category": "match_cross_numeric",
+      "boundary": "K1",
+      "call_idx": 1,
+      "bug_class": "Bug03_K1K2_CrossNumeric_MatchType_Divergence",
+      "tlp_output": "26(Integer)",
+      "vlp_oracle": "10(Integer)",
+      "vlp_file": "generated/vlp/VLP_0096.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0096.scala"
+    },
+    "Bug07_K4_InlineMatch_CrossNumeric_Divergence": {
+      "prog_id": "VLP_0096",
+      "category": "match_cross_numeric",
+      "boundary": "K4",
+      "call_idx": 1,
+      "bug_class": "Bug07_K4_InlineMatch_CrossNumeric_Divergence",
+      "tlp_output": "26(Integer)",
+      "vlp_oracle": "10(Integer)",
+      "vlp_file": "generated/vlp/VLP_0096.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0096.scala"
+    },
+    "Bug03_K5_CrossNumeric_Singleton_CCE": {
+      "prog_id": "VLP_0096",
+      "category": "match_cross_numeric",
+      "boundary": "K5_CCE",
+      "call_idx": 1,
+      "bug_class": "Bug03_K5_CrossNumeric_Singleton_CCE",
+      "tlp_output": "class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')",
+      "vlp_oracle": "10(Integer)",
+      "vlp_file": "generated/vlp/VLP_0096.scala",
+      "tlp_file": "generated/tlp/TLP_VLP_0096.scala"
+    }
+  }
+}
