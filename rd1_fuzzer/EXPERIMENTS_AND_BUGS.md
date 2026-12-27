@@ -6,6 +6,13 @@ In ARFATECT's initial large-scale compiler verification (`specializer/artifacts/
 
 To evaluate ARFATECT's Research Direction 1 (RD1: execution-backed differential and boundary-variation metamorphic compiler testing) against a higher bar—comparable to cross-language compiler fuzzers such as CrossLangFuzzer (`arXiv:2606.28132`, which reported 32 confirmed bugs across five JVM compilers including 7 in Scala 3)—we designed and executed an expanded RD1 differential and boundary-variation fuzzer (`run_rd1_fuzzer.py`) targeting **Scala 3.10.1** (`Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL`).
 
+> **Scope and Provenance Note (Template-Based Probes vs. Automated VLP→TLP Translation):**
+> The initial 2,506-check suite in `run_rd1_fuzzer.py` did **not** translate standalone VLPs through ARFATECT's existing first-order `Int` specializer (`specializer/refspec.py`), which currently supports only monomorphic integer/tuple/branch/loop IR. Instead, `run_rd1_fuzzer.py` directly emitted **parameterized Scala 3 test templates and type-system harnesses** instantiated with randomized and boundary inputs:
+> - **`Bug01` and `Bug07`** were found by **paired VLP + TLP/`inline` templates** that simultaneously emit a VLP expression and its matching `compiletime.ops` or `inline match` counterpart (mirroring what an extended VLP→TLP translator emits, but generated as paired templates rather than parsed from standalone VLPs).
+> - **`Bug02`, `Bug03`, `Bug04`, `Bug05`, `Bug06`, and `Bug08`** were found by **direct Scala 3 type-system / singleton / dependent match-type / `NamedTuple` harnesses** probing language features beyond `specializer/refspec.py`.
+>
+> Consequently, these results establish that expanding RD1 beyond small `Int` arithmetic exposes genuine, zero-warning Scala 3.10.1 defects; end-to-end automated VLP-source-to-TLP translation is evaluated separately.
+
 ---
 
 ## 2. Experimental Methodology
@@ -65,13 +72,13 @@ All **8 standalone minimal reproducers** compile with **exit code 0 and 0 warnin
 
 To avoid inflating bug counts across shared compiler defects, Table 1 groups all 8 confirmed bugs under their **5 distinct compiler root causes (`RC1`–`RC5`)**:
 
-| Root Cause | Compiler Mechanism / Subsystem | Confirmed Bugs | Severity | Compiles `-Wall -Werror` |
-|---|---|---|---|---|
-| `RC1_OpsAnyNaN` | `scala.compiletime.ops.any` folds `==`/`!=` via structural `Constant.equals` instead of IEEE-754 / Scala `==` | `Bug01` | High (Silent type-level mis-reduction) | Yes (0 warnings) |
-| `RC2_TpdIsInstanceSingleton` | `dotty.tools.dotc.ast.tpd.isInstance` lowers non-`Object`-bounded and primitive `SingletonType` tests to `singleton(tp).equal(tree)` without class guard or bitwise float check | `Bug02`, `Bug03`, `Bug04`, `Bug05` | Critical (Soundness holes: `ClassCastException`, opaque breach, silent sign flip) | Yes (0 warnings) |
-| `RC3_NullSingletonDisjointness` | SIP-56 match-type disjointness deems unrelated final-class singletons disjoint despite `Null` inhabiting both under default Scala 3, while `tpd.isInstance` emits `x eq a` without a non-null guard | `Bug06` | Critical (Soundness hole: `ClassCastException`) | Yes (0 warnings; blocked by `-Yexplicit-nulls`) |
-| `RC4_InlinerConstantMatch` | `Inliner` evaluates constant patterns in `inline match` via type-level `Constant.equals` instead of runtime `==` semantics | `Bug07` | High (Semantic divergence between `inline match` and `match`) | Yes (0 warnings) |
-| `RC5_NamedTupleValidation` | `NamedTuple[N, V](v)` accepts duplicate field names and mismatched name/value arities; field selection scans left-to-right while pattern destructuring resolves last-write-wins | `Bug08` | Medium–High (Spec violation & select-vs-pattern conflict) | Yes (0 warnings) |
+| Root Cause | Compiler Mechanism / Subsystem | Confirmed Bugs | Discovery Harness | Severity | Compiles `-Wall -Werror` |
+|---|---|---|---|---|---|
+| `RC1_OpsAnyNaN` | `scala.compiletime.ops.any` folds `==`/`!=` via structural `Constant.equals` instead of IEEE-754 / Scala `==` | `Bug01` | Paired VLP/TLP template (`F1`) | High (Silent type-level mis-reduction) | Yes (0 warnings) |
+| `RC2_TpdIsInstanceSingleton` | `dotty.tools.dotc.ast.tpd.isInstance` lowers non-`Object`-bounded and primitive `SingletonType` tests to `singleton(tp).equal(tree)` without class guard or bitwise float check | `Bug02`, `Bug03`, `Bug04`, `Bug05` | Direct singleton / match-type harness (`F2`) | Critical (Soundness holes: `ClassCastException`, opaque breach, silent sign flip) | Yes (0 warnings) |
+| `RC3_NullSingletonDisjointness` | SIP-56 match-type disjointness deems unrelated final-class singletons disjoint despite `Null` inhabiting both under default Scala 3, while `tpd.isInstance` emits `x eq a` without a non-null guard | `Bug06` | Direct SIP-56 / `Null` harness (`F3`) | Critical (Soundness hole: `ClassCastException`) | Yes (0 warnings; blocked by `-Yexplicit-nulls`) |
+| `RC4_InlinerConstantMatch` | `Inliner` evaluates constant patterns in `inline match` via type-level `Constant.equals` instead of runtime `==` semantics | `Bug07` | Paired VLP/`inline match` template (`F4`) | High (Semantic divergence between `inline match` and `match`) | Yes (0 warnings) |
+| `RC5_NamedTupleValidation` | `NamedTuple[N, V](v)` accepts duplicate field names and mismatched name/value arities; field selection scans left-to-right while pattern destructuring resolves last-write-wins | `Bug08` | Direct `NamedTuple` harness (`F5`) | Medium–High (Spec violation & select-vs-pattern conflict) | Yes (0 warnings) |
 
 ---
 
