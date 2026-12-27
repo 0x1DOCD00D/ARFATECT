@@ -10,8 +10,16 @@ step() {
   $SBT compile 2>&1 | grep -v 'Picked up' | grep -E "compiling|errors? found|success|Cannot prove|Type Error" | sed 's/\x1b\[[0-9;]*m//g' | sed "s/^/[$1] /"
   echo "[$1] recompiled ($(find target -name '*.tasty' -newer .marker | wc -l)): $(find target -name '*.tasty' -newer .marker | sed 's|.*/classes/||; s|\.tasty||' | sort | tr '\n' ' ')"
 }
-setd() { sed -i "s|type Discount\[P <: Int, D <: Int\] = .*|type Discount[P <: Int, D <: Int] = $1|" $LIB; }
-setv() { sed -i "s|type Voucher\[P <: Int, V <: Int\] = .*|type Voucher[P <: Int, V <: Int] = $1|" $LIB; }
+sed_inplace() {
+  local expr="$1" file="$2"
+  if sed --version >/dev/null 2>&1; then
+    sed -i "$expr" "$file"
+  else
+    sed -i '' "$expr" "$file"
+  fi
+}
+setd() { sed_inplace "s|type Discount\[P <: Int, D <: Int\] = .*|type Discount[P <: Int, D <: Int] = $1|" "$LIB"; }
+setv() { sed_inplace "s|type Voucher\[P <: Int, V <: Int\] = .*|type Voucher[P <: Int, V <: Int] = $1|" "$LIB"; }
 rm -rf target project/target
 step clean-build
 step no-op
@@ -20,8 +28,8 @@ setd "(P - ((P * D) / 1000))";       step library-discount-faulty
 setd "(P - ((P * D) / 100))";        step library-discount-restored
 setv "((P - V) - 1)";                step library-voucher-edited
 setv "(P - V)";                      step library-voucher-restored
-sed -i 's|case false => (Price\[sku\] \* q) + Subtotal\[Price, t\]|case false => (q * Price[sku]) + Subtotal[Price, t]|' $CLI; step client-subtotal-edited
-sed -i 's|case false => (q \* Price\[sku\]) + Subtotal\[Price, t\]|case false => (Price[sku] * q) + Subtotal[Price, t]|' $CLI; step client-subtotal-restored
-echo "// comment" >> $LIB;           step library-comment-only
-sed -i '/^\/\/ comment$/d' $LIB;     step library-comment-removed
+sed_inplace 's|case false => (Price\[sku\] \* q) + Subtotal\[Price, t\]|case false => (q * Price[sku]) + Subtotal[Price, t]|' "$CLI"; step client-subtotal-edited
+sed_inplace 's|case false => (q \* Price\[sku\]) + Subtotal\[Price, t\]|case false => (Price[sku] * q) + Subtotal[Price, t]|' "$CLI"; step client-subtotal-restored
+echo "// comment" >> "$LIB";         step library-comment-only
+sed_inplace '/^\/\/ comment$/d' "$LIB"; step library-comment-removed
 rm -f .marker

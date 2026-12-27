@@ -3,7 +3,7 @@
   "seed": 42,
   "total_fuzzer_checks": 2506,
   "total_discrepancies": 522,
-  "total_fuzzer_elapsed_sec": 10.25,
+  "total_fuzzer_elapsed_sec": 12.16,
   "verified_bug_count": 8,
   "distinct_root_cause_count": 5,
   "distinct_root_causes": [
@@ -21,7 +21,7 @@
       "bugs_triggered": [
         "Bug01"
       ],
-      "elapsed_sec": 1.74
+      "elapsed_sec": 2.22
     },
     {
       "family": "F2_SingletonTypeTest",
@@ -33,7 +33,7 @@
         "Bug04",
         "Bug05"
       ],
-      "elapsed_sec": 1.67
+      "elapsed_sec": 1.94
     },
     {
       "family": "F3_NullAndDisjointness",
@@ -42,7 +42,7 @@
       "bugs_triggered": [
         "Bug06"
       ],
-      "elapsed_sec": 1.32
+      "elapsed_sec": 1.56
     },
     {
       "family": "F4_BoundaryMetamorphic_K1_K4",
@@ -51,7 +51,7 @@
       "bugs_triggered": [
         "Bug07"
       ],
-      "elapsed_sec": 1.78
+      "elapsed_sec": 2.15
     },
     {
       "family": "F5_TupleAndNamedTuple",
@@ -60,14 +60,14 @@
       "bugs_triggered": [
         "Bug08"
       ],
-      "elapsed_sec": 2.22
+      "elapsed_sec": 2.58
     },
     {
       "family": "F6_GadtAndPolyStress",
       "checks": 150,
       "discrepancies": 0,
       "bugs_triggered": [],
-      "elapsed_sec": 1.51
+      "elapsed_sec": 1.7
     }
   ],
   "reproducers": [

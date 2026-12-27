@@ -1,7 +1,7 @@
 family,checks,discrepancies,bugs_triggered,elapsed_sec
-F1_OpsDifferential,606,15,Bug01,1.74
-F2_SingletonTypeTest,500,241,Bug02;Bug03;Bug04;Bug05,1.67
-F3_NullAndDisjointness,200,100,Bug06,1.32
-F4_BoundaryMetamorphic_K1_K4,600,66,Bug07,1.78
-F5_TupleAndNamedTuple,450,100,Bug08,2.22
-F6_GadtAndPolyStress,150,0,,1.51
+F1_OpsDifferential,606,15,Bug01,2.22
+F2_SingletonTypeTest,500,241,Bug02;Bug03;Bug04;Bug05,1.94
+F3_NullAndDisjointness,200,100,Bug06,1.56
+F4_BoundaryMetamorphic_K1_K4,600,66,Bug07,2.15
+F5_TupleAndNamedTuple,450,100,Bug08,2.58
+F6_GadtAndPolyStress,150,0,,1.7

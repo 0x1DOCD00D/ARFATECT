@@ -1,0 +1,73 @@
+[clean-build] [info] compiling 35 Scala sources to sbt/target/scala-3.7.4/classes ...
+[clean-build] [info] done compiling
+[clean-build] [success] Total time: 6 s, completed Dec 27, 2026, 10:57:17 AM
+[clean-build] recompiled (      35): client/Client lib/Pricing mid/Mid obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/ResidualCheck0 obl/ResidualCheck1 obl/ResidualCheck2 obl/ResidualCheck3 obl/ResidualCheck4 obl/SubtotalFact00 obl/SubtotalFact01 obl/SubtotalFact02 obl/SubtotalFact03 obl/SubtotalFact04 obl/SubtotalFact05 obl/SubtotalFact06 obl/SubtotalFact07 obl/SubtotalFact08 obl/SubtotalFact09 obl/SubtotalFact10 obl/SubtotalFact11 obl/SubtotalFact12 obl/SubtotalFact13 obl/SubtotalFact14 obl/SubtotalFact15 obl/SubtotalFact16 obl/SubtotalFact17 obl/SubtotalFact18 obl/SubtotalFact19 obl/ViaAlias res/Residual 
+[no-op] [success] Total time: 1 s, completed Dec 27, 2026, 10:57:21 AM
+[no-op] recompiled (       0): 
+[library-discount-refactored] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-discount-refactored] [info] done compiling
+[library-discount-refactored] [info] compiling 12 Scala sources to sbt/target/scala-3.7.4/classes ...
+[library-discount-refactored] [info] done compiling
+[library-discount-refactored] [success] Total time: 3 s, completed Dec 27, 2026, 10:57:28 AM
+[library-discount-refactored] recompiled (      13): lib/Pricing mid/Mid obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/ResidualCheck0 obl/ResidualCheck1 obl/ResidualCheck2 obl/ResidualCheck3 obl/ResidualCheck4 obl/ViaAlias 
+[library-discount-faulty] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-discount-faulty] [info] done compiling
+[library-discount-faulty] [info] compiling 12 Scala sources to sbt/target/scala-3.7.4/classes ...
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/Closed2.scala:5:93 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/Closed3.scala:5:93 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/Closed4.scala:5:93 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ResidualCheck0.scala:4:66 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ResidualCheck1.scala:4:66 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ResidualCheck2.scala:4:66 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ResidualCheck3.scala:4:66 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ResidualCheck4.scala:4:66 
+[library-discount-faulty] [error]   |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+[library-discount-faulty] [error] -- [E172] Type Error: sbt/src/main/scala/obl/ViaAlias.scala:4:51 
+[library-discount-faulty] [error]   |                            Cannot prove that (940 : Int) =:= (900 : Int).
+[library-discount-faulty] [error] 9 errors found
+[library-discount-faulty] recompiled (       0): 
+[library-discount-restored] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-discount-restored] [info] done compiling
+[library-discount-restored] [info] compiling 12 Scala sources to sbt/target/scala-3.7.4/classes ...
+[library-discount-restored] [info] done compiling
+[library-discount-restored] [success] Total time: 5 s, completed Dec 27, 2026, 10:57:47 AM
+[library-discount-restored] recompiled (      13): lib/Pricing mid/Mid obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/ResidualCheck0 obl/ResidualCheck1 obl/ResidualCheck2 obl/ResidualCheck3 obl/ResidualCheck4 obl/ViaAlias 
+[library-voucher-edited] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-voucher-edited] [info] done compiling
+[library-voucher-edited] [info] compiling 7 Scala sources to sbt/target/scala-3.7.4/classes ...
+[library-voucher-edited] [info] done compiling
+[library-voucher-edited] [success] Total time: 5 s, completed Dec 27, 2026, 10:57:57 AM
+[library-voucher-edited] recompiled (       8): lib/Pricing mid/Mid obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/ViaAlias 
+[library-voucher-restored] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-voucher-restored] [info] done compiling
+[library-voucher-restored] [info] compiling 7 Scala sources to sbt/target/scala-3.7.4/classes ...
+[library-voucher-restored] [info] done compiling
+[library-voucher-restored] [success] Total time: 6 s, completed Dec 27, 2026, 10:58:09 AM
+[library-voucher-restored] recompiled (       8): lib/Pricing mid/Mid obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/ViaAlias 
+[client-subtotal-edited] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[client-subtotal-edited] [info] done compiling
+[client-subtotal-edited] [info] compiling 25 Scala sources to sbt/target/scala-3.7.4/classes ...
+[client-subtotal-edited] [info] done compiling
+[client-subtotal-edited] [success] Total time: 7 s, completed Dec 27, 2026, 10:58:22 AM
+[client-subtotal-edited] recompiled (      26): client/Client obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/SubtotalFact00 obl/SubtotalFact01 obl/SubtotalFact02 obl/SubtotalFact03 obl/SubtotalFact04 obl/SubtotalFact05 obl/SubtotalFact06 obl/SubtotalFact07 obl/SubtotalFact08 obl/SubtotalFact09 obl/SubtotalFact10 obl/SubtotalFact11 obl/SubtotalFact12 obl/SubtotalFact13 obl/SubtotalFact14 obl/SubtotalFact15 obl/SubtotalFact16 obl/SubtotalFact17 obl/SubtotalFact18 obl/SubtotalFact19 
+[client-subtotal-restored] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[client-subtotal-restored] [info] done compiling
+[client-subtotal-restored] [info] compiling 25 Scala sources to sbt/target/scala-3.7.4/classes ...
+[client-subtotal-restored] [info] done compiling
+[client-subtotal-restored] [success] Total time: 8 s, completed Dec 27, 2026, 10:58:35 AM
+[client-subtotal-restored] recompiled (      26): client/Client obl/Closed0 obl/Closed1 obl/Closed2 obl/Closed3 obl/Closed4 obl/SubtotalFact00 obl/SubtotalFact01 obl/SubtotalFact02 obl/SubtotalFact03 obl/SubtotalFact04 obl/SubtotalFact05 obl/SubtotalFact06 obl/SubtotalFact07 obl/SubtotalFact08 obl/SubtotalFact09 obl/SubtotalFact10 obl/SubtotalFact11 obl/SubtotalFact12 obl/SubtotalFact13 obl/SubtotalFact14 obl/SubtotalFact15 obl/SubtotalFact16 obl/SubtotalFact17 obl/SubtotalFact18 obl/SubtotalFact19 
+[library-comment-only] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-comment-only] [info] done compiling
+[library-comment-only] [success] Total time: 5 s, completed Dec 27, 2026, 10:58:46 AM
+[library-comment-only] recompiled (       1): lib/Pricing 
+[library-comment-removed] [info] compiling 1 Scala source to sbt/target/scala-3.7.4/classes ...
+[library-comment-removed] [info] done compiling
+[library-comment-removed] [success] Total time: 3 s, completed Dec 27, 2026, 10:58:54 AM
+[library-comment-removed] recompiled (       1): lib/Pricing 

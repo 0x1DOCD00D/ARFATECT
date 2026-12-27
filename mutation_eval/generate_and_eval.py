@@ -1040,8 +1040,7 @@ def main():
     scalac_bin = sys.argv[3] if len(sys.argv) > 3 else shutil.which("scalac") or "scalac"
     scala_bin = sys.argv[4] if len(sys.argv) > 4 else shutil.which("scala") or "scala"
 
-    if os.path.exists(GEN_DIR):
-        shutil.rmtree(GEN_DIR)
+    os.makedirs(GEN_DIR, exist_ok=True)
     os.makedirs(RES_DIR, exist_ok=True)
 
     ver_res = subprocess.run([scalac_bin, "-version"], capture_output=True, text=True, check=True)

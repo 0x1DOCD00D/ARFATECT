@@ -1,0 +1,23 @@
+# Timing benchmark: scale.py & scale2.py under Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL
+
+== scale.py (single obligation per unit) ==
+n=20 result=false subtotal=1170 mix_steps=348 mix_time_ms=0.6 residual_size=20
+n=50 result=false subtotal=2970 mix_steps=828 mix_time_ms=1.5 residual_size=20
+n=100 result=false subtotal=6000 mix_steps=1628 mix_time_ms=3.8 residual_size=20
+n=200 result=false subtotal=11970 mix_steps=3228 mix_time_ms=11.9 residual_size=20
+n=400 result=false subtotal=24000 mix_steps=6428 mix_time_ms=44.6 residual_size=20
+n= 20 | Base rc=0 1.86s | Full rc=0 1.84s | Res rc=0 1.56s
+n= 50 | Base rc=0 2.21s | Full rc=0 1.64s | Res rc=0 2.20s
+n=100 | Base rc=0 1.94s | Full rc=0 2.45s | Res rc=0 1.78s
+n=200 | Base rc=0 2.04s | Full rc=1 1.82s | Res rc=0 2.80s
+n=400 | Base rc=0 2.43s | Full rc=1 2.56s | Res rc=0 3.54s
+
+== scale2.py (k obligations per unit, amortized marginal cost) ==
+n=100 k=50 total mix steps=81400
+  n=100 k=50 KBase: rc=0 time=4.14s (82.8 ms/obl)
+  n=100 k=50 KFull: rc=0 time=5.97s (119.4 ms/obl)
+  n=100 k=50 KRes : rc=0 time=4.42s (88.4 ms/obl)
+n=400 k=100 total mix steps=642800
+  n=400 k=100 KBase: rc=0 time=7.00s (70.0 ms/obl)
+  n=400 k=100 KFull: rc=1 time=5.24s (52.4 ms/obl)
+  n=400 k=100 KRes : rc=0 time=6.86s (68.6 ms/obl)

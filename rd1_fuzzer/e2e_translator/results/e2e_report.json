@@ -7,8 +7,8 @@
   "total_discrepancies": 731,
   "k1_vs_k2_internal_splits": 0,
   "k1_vs_k4_internal_splits": 51,
-  "vlp_elapsed_sec": 10.2,
-  "tlp_elapsed_sec": 20.08,
+  "vlp_elapsed_sec": 9.71,
+  "tlp_elapsed_sec": 15.41,
   "per_category": {
     "arith_cmp": {
       "vlps": 50,

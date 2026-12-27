@@ -1,0 +1,263 @@
+== positive files
+(no output above means: all obligations proved)
+== generic certification of the residual (must compile)
+(no output above means: proved for all hole bindings)
+== neg/MutantFact.scala (must be rejected)
+-- [E172] Type Error: neg/MutantFact.scala:3:60 --------------------------------
+3 |  val bad = summon[Net[DiscountV1, VoucherV1, 1000] =:= 900]
+  |                                                            ^
+  |                            Cannot prove that (850 : Int) =:= (900 : Int).
+1 error found
+== neg/OpenResidual.scala (must be rejected)
+-- [E172] Type Error: neg/OpenResidual.scala:3:55 ------------------------------
+3 |  def bad[S <: Int] = summon[Residual.OblS[S] =:= true]
+  |                                                       ^
+  |    Cannot prove that (900 : Int) + S <= (950 : Int) =:= (true : Boolean).
+  |
+  |    where:    S is a type in method bad with bounds <: Int
+1 error found
+== neg/Rd3PartialFalse.scala (must be rejected)
+-- [E172] Type Error: neg/Rd3PartialFalse.scala:4:63 ---------------------------
+4 |  val bad = summon[OblRD3[DiscountV5, VoucherV1, 30] =:= false]
+  |                                                               ^
+  |Cannot prove that Rd3Extra.OblRD3[Rd3Extra.DiscountV5, Promoted.VoucherV1, (30 : Int)] =:= (false : Boolean).
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Rd3Extra.OblRD3[Rd3Extra.DiscountV5, Promoted.VoucherV1, (30 : Int)]
+  |  failed since selector Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] ==
+  |  Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)]
+  |  does not match  case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] < (950 : Int) match {
+  |  case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] +
+  |    (30 : Int) <= (950 : Int)
+  |  case (false : Boolean) =>
+  |    Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) ==
+  |      Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) match {
+  |      case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] -
+  |        (50 : Int) + (30 : Int) <= (950 : Int)
+  |    } <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) + (30 : Int)
+  |       <= (950 : Int)
+  |} <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] + (30 : Int) <= (950 : Int) |
+  |
+  |  (Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) ==
+  |    Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) match {
+  |    case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] -
+  |      (50 : Int) + (30 : Int) <= (950 : Int)
+  |  } <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) + (30 : Int)
+  |    <= (950 : Int))
+  |  and cannot be shown to be disjoint from it either.
+-- [E184] Type Warning: neg/Rd3PartialFalse.scala:4:6 --------------------------
+4 |  val bad = summon[OblRD3[DiscountV5, VoucherV1, 30] =:= false]
+  |      ^
+  |Match type reduction failed since selector (false : Boolean)
+  |matches none of the cases
+  |
+  |    case (true : Boolean) => (1000 : Int) - (1000 : Int) * (10 : Int) / (100 : Int)
+1 warning found
+1 error found
+== neg/Rd3PartialTrue.scala (must be rejected)
+-- [E172] Type Error: neg/Rd3PartialTrue.scala:4:62 ----------------------------
+4 |  val bad = summon[OblRD3[DiscountV5, VoucherV1, 30] =:= true]
+  |                                                              ^
+  |Cannot prove that Rd3Extra.OblRD3[Rd3Extra.DiscountV5, Promoted.VoucherV1, (30 : Int)] =:= (true : Boolean).
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Rd3Extra.OblRD3[Rd3Extra.DiscountV5, Promoted.VoucherV1, (30 : Int)]
+  |  failed since selector Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] ==
+  |  Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)]
+  |  does not match  case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] < (950 : Int) match {
+  |  case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] +
+  |    (30 : Int) <= (950 : Int)
+  |  case (false : Boolean) =>
+  |    Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) ==
+  |      Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) match {
+  |      case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] -
+  |        (50 : Int) + (30 : Int) <= (950 : Int)
+  |    } <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) + (30 : Int)
+  |       <= (950 : Int)
+  |} <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] + (30 : Int) <= (950 : Int) |
+  |
+  |  (Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) ==
+  |    Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) match {
+  |    case (true : Boolean) => Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] -
+  |      (50 : Int) + (30 : Int) <= (950 : Int)
+  |  } <: Rd3Extra.DiscountV5[(1000 : Int), (10 : Int)] - (50 : Int) + (30 : Int)
+  |    <= (950 : Int))
+  |  and cannot be shown to be disjoint from it either.
+-- [E184] Type Warning: neg/Rd3PartialTrue.scala:4:6 ---------------------------
+4 |  val bad = summon[OblRD3[DiscountV5, VoucherV1, 30] =:= true]
+  |      ^
+  |Match type reduction failed since selector (false : Boolean)
+  |matches none of the cases
+  |
+  |    case (true : Boolean) => (1000 : Int) - (1000 : Int) * (10 : Int) / (100 : Int)
+1 warning found
+1 error found
+== neg/Rd3UnrecordedFalse.scala (must be rejected)
+-- [E172] Type Error: neg/Rd3UnrecordedFalse.scala:4:61 ------------------------
+4 |  val bad = summon[OblW[DiscountV2, VoucherV1, 30] =:= false]
+  |                                                             ^
+  |   Cannot prove that Rd3Extra.Stuck[("W" : String)] =:= (false : Boolean).
+  |
+  |   Note: a match type could not be fully reduced:
+  |
+  |     trying to reduce  Rd3Extra.Stuck[("W" : String)]
+  |     failed since selector ("W" : String)
+  |     matches none of the cases
+  |
+  |       case Rd3Extra.NoValue => Nothing
+-- [E184] Type Warning: neg/Rd3UnrecordedFalse.scala:4:6 -----------------------
+4 |  val bad = summon[OblW[DiscountV2, VoucherV1, 30] =:= false]
+  |      ^
+  |      Match type reduction failed since selector ("W" : String)
+  |      matches none of the cases
+  |
+  |          case Rd3Extra.NoValue => Nothing
+1 warning found
+1 error found
+== neg/Rd3UnrecordedTrue.scala (must be rejected)
+-- [E172] Type Error: neg/Rd3UnrecordedTrue.scala:4:60 -------------------------
+4 |  val bad = summon[OblW[DiscountV2, VoucherV1, 30] =:= true]
+  |                                                            ^
+  |    Cannot prove that Rd3Extra.Stuck[("W" : String)] =:= (true : Boolean).
+  |
+  |    Note: a match type could not be fully reduced:
+  |
+  |      trying to reduce  Rd3Extra.Stuck[("W" : String)]
+  |      failed since selector ("W" : String)
+  |      matches none of the cases
+  |
+  |        case Rd3Extra.NoValue => Nothing
+-- [E184] Type Warning: neg/Rd3UnrecordedTrue.scala:4:6 ------------------------
+4 |  val bad = summon[OblW[DiscountV2, VoucherV1, 30] =:= true]
+  |      ^
+  |      Match type reduction failed since selector ("W" : String)
+  |      matches none of the cases
+  |
+  |          case Rd3Extra.NoValue => Nothing
+1 warning found
+1 error found
+== neg/StrictStuck.scala (must be rejected)
+-- [E184] Type Warning: neg/StrictStuck.scala:3:6 ------------------------------
+3 |  val bad = summon[MainV[ValidateV2, DiscountV1, 1000] =:= true]
+  |      ^
+  |      Match type reduction failed since selector (false : Boolean)
+  |      matches none of the cases
+  |
+  |          case (true : Boolean) => (true : Boolean)
+1 warning found
+== neg/UnmodeledPoint.scala (must be rejected)
+-- [E172] Type Error: neg/UnmodeledPoint.scala:3:72 ----------------------------
+3 |  val bad = summon[Subtotal[PriceModel, (("D", 1) *: EmptyTuple)] =:= 0]
+  |                                                                        ^
+  |Cannot prove that Promoted.PriceModel[("D" : String)] * (1 : Int) + (0 : Int) =:= (0 : Int).
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Promoted.PriceModel[("D" : String)]
+  |  failed since selector ("D" : String)
+  |  matches none of the cases
+  |
+  |    case ("A" : String) => (30 : Int)
+  |    case ("C" : String) => (20 : Int)
+-- [E184] Type Warning: neg/UnmodeledPoint.scala:3:6 ---------------------------
+3 |  val bad = summon[Subtotal[PriceModel, (("D", 1) *: EmptyTuple)] =:= 0]
+  |      ^
+  |      Match type reduction failed since selector ("D" : String)
+  |      matches none of the cases
+  |
+  |          case ("A" : String) => (30 : Int)
+  |          case ("C" : String) => (20 : Int)
+1 warning found
+1 error found
+== neg/WrongCandidate.scala (must be rejected)
+-- [E172] Type Error: neg/WrongCandidate.scala:3:56 ----------------------------
+3 |  val bad = summon[Residual.OblRD2[DiscountV2] =:= true]
+  |                                                        ^
+  |                 Cannot prove that (false : Boolean) =:= (true : Boolean).
+1 error found
+== neg/WrongClosed.scala (must be rejected)
+-- [E172] Type Error: neg/WrongClosed.scala:3:79 -------------------------------
+3 |  val bad = summon[Main[PriceModel, DiscountV1, VoucherV1, Cart, 30] =:= false]
+  |                                                                               ^
+  |                 Cannot prove that (true : Boolean) =:= (false : Boolean).
+1 error found
+== neg/WrongFact.scala (must be rejected)
+-- [E172] Type Error: neg/WrongFact.scala:3:60 ---------------------------------
+3 |  val bad = summon[Net[DiscountV1, VoucherV1, 1000] =:= 901]
+  |                                                            ^
+  |                            Cannot prove that (900 : Int) =:= (901 : Int).
+1 error found
+== probe/ScalacAsMix.scala (must be rejected)
+-- [E172] Type Error: probe/ScalacAsMix.scala:4:96 -----------------------------
+4 |  def openShipping[S <: Int] = summon[Main[PriceModel, DiscountV1, VoucherV1, Cart, S] =:= true]
+  |                                                                                                ^
+  |    Cannot prove that (900 : Int) + S <= (950 : Int) =:= (true : Boolean).
+  |
+  |    where:    S is a type in method openShipping with bounds <: Int
+-- [E172] Type Error: probe/ScalacAsMix.scala:5:108 ----------------------------
+5 |  def openDiscount[D[_ <: Int, _ <: Int] <: Int] = summon[Main[PriceModel, D, VoucherV1, Cart, 30] =:= true]
+  |                                                                                                            ^
+  |Cannot prove that Promoted.Net[D, Promoted.VoucherV1, (1000 : Int)] + (30 : Int) <= (950 : Int) =:= (true : Boolean).
+  |
+  |where:    D is a type in method openDiscount with bounds <: [_ <: Int, _² <: Int] =>> Int
+  |
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Promoted.Net[D, Promoted.VoucherV1, (1000 : Int)]
+  |  failed since selector D[(1000 : Int), (10 : Int)] < (950 : Int)
+  |  does not match  case (true : Boolean) => D[(1000 : Int), (10 : Int)]
+  |  and cannot be shown to be disjoint from it either.
+  |  Therefore, reduction cannot advance to the remaining case
+  |
+  |    case (false : Boolean) => D[(1000 : Int), (10 : Int)] - (50 : Int)
+-- [E172] Type Error: probe/ScalacAsMix.scala:6:102 ----------------------------
+6 |  def openPrice[Api[_ <: String] <: Int] = summon[Main[Api, DiscountV1, VoucherV1, Cart, 30] =:= true]
+  |                                                                                                      ^
+  |Cannot prove that Promoted.Net[Promoted.DiscountV1, Promoted.VoucherV1, Api[("A" : String)] *
+  |  (20 : Int) + (Api[("C" : String)] * (20 : Int) + (0 : Int))] + (30 : Int) <=
+  |  (950 : Int) =:= (true : Boolean).
+  |
+  |where:    Api is a type in method openPrice with bounds <: [_ <: String] =>> Int
+  |
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Promoted.Net[Promoted.DiscountV1, Promoted.VoucherV1, Api[("A" : String)] *
+  |  (20 : Int) + (Api[("C" : String)] * (20 : Int) + (0 : Int))]
+  |  failed since selector Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) + (0 : Int)
+  |  ) - (Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) +
+  |  (0 : Int))) * (10 : Int) / (100 : Int) < (950 : Int)
+  |  does not match  case (true : Boolean) => Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) + (0 : Int)
+  |  ) - (Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) +
+  |  (0 : Int))) * (10 : Int) / (100 : Int)
+  |  and cannot be shown to be disjoint from it either.
+  |  Therefore, reduction cannot advance to the remaining case
+  |
+  |    case (false : Boolean) => Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) + (0 : Int)
+  |  ) - (Api[("A" : String)] * (20 : Int) + (Api[("C" : String)] * (20 : Int) +
+  |  (0 : Int))) * (10 : Int) / (100 : Int) - (50 : Int)
+3 errors found
+== probe/GenericEqK.scala (must be rejected)
+-- [E172] Type Error: probe/GenericEqK.scala:5:63 ------------------------------
+5 |    summon[OblRD3[D, V, S] =:= Main[PriceModel, D, V, Cart, S]]
+  |                                                               ^
+  |Cannot prove that Residual.OblRD3[D, V, S] =:= Promoted.Net[D, V, (1000 : Int)] + S <= (950 : Int).
+  |
+  |where:    D is a type in method contForm with bounds <: [_ <: Int, _² <: Int] =>> Int
+  |          S is a type in method contForm with bounds <: Int
+  |          V is a type in method contForm with bounds <: [_³ <: Int, _⁴ <: Int] =>> Int
+  |
+  |
+  |Note: a match type could not be fully reduced:
+  |
+  |  trying to reduce  Residual.OblRD3[D, V, S]
+  |  failed since selector D[(1000 : Int), (10 : Int)] < (950 : Int)
+  |  does not match  case (true : Boolean) => D[(1000 : Int), (10 : Int)] + S <= (950 : Int)
+  |  and cannot be shown to be disjoint from it either.
+  |  Therefore, reduction cannot advance to the remaining case
+  |
+  |    case (false : Boolean) => V[D[(1000 : Int), (10 : Int)], (50 : Int)] + S <= (950 : Int)
+1 error found
