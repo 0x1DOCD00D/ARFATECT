@@ -227,3 +227,7 @@ __marimo__/
 .scala-build/
 .bloop/
 .metals/
+
+# Track verified experimental logs in specializer/logs/
+!specializer/logs/
+!specializer/logs/*.log

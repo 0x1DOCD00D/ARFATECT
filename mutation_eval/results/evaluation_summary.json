@@ -3,10 +3,10 @@
   "per_stratum": 50,
   "total_programs": 300,
   "scalac_version": "Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL",
-  "vlp_compile_seconds": 5.85,
-  "vlp_jvm_exec_seconds": 0.31,
-  "refactor_probe_seconds": 9.01,
-  "mutant_probe_seconds": 19.97,
+  "vlp_compile_seconds": 6.42,
+  "vlp_jvm_exec_seconds": 0.32,
+  "refactor_probe_seconds": 9.43,
+  "mutant_probe_seconds": 21.06,
   "strata": {
     "M0_pure": {
       "n": 50,
@@ -27,14 +27,14 @@
       "benign_changes": 0,
       "benign_sat": 0,
       "benign_unknown_fallback": 0,
-      "sec_closed_nohole": 1.679,
-      "sec_open_nohole": 1.811,
-      "sec_closed_holes": 1.688,
-      "sec_open_holes_rtlo": 1.659,
-      "ms_closed_nohole": 33.57,
-      "ms_open_nohole": 36.23,
-      "ms_closed_holes": 33.75,
-      "ms_open_holes_rtlo": 33.17
+      "sec_closed_nohole": 1.806,
+      "sec_open_nohole": 1.953,
+      "sec_closed_holes": 1.907,
+      "sec_open_holes_rtlo": 1.743,
+      "ms_closed_nohole": 36.13,
+      "ms_open_nohole": 39.06,
+      "ms_closed_holes": 38.13,
+      "ms_open_holes_rtlo": 34.86
     },
     "M1_local_ssa": {
       "n": 50,
@@ -55,14 +55,14 @@
       "benign_changes": 1,
       "benign_sat": 1,
       "benign_unknown_fallback": 0,
-      "sec_closed_nohole": 1.669,
-      "sec_open_nohole": 1.805,
-      "sec_closed_holes": 1.67,
-      "sec_open_holes_rtlo": 1.714,
-      "ms_closed_nohole": 33.38,
-      "ms_open_nohole": 36.1,
-      "ms_closed_holes": 33.39,
-      "ms_open_holes_rtlo": 34.27
+      "sec_closed_nohole": 1.85,
+      "sec_open_nohole": 1.935,
+      "sec_closed_holes": 1.882,
+      "sec_open_holes_rtlo": 1.859,
+      "ms_closed_nohole": 36.99,
+      "ms_open_nohole": 38.71,
+      "ms_closed_holes": 37.64,
+      "ms_open_holes_rtlo": 37.19
     },
     "M2_global_state": {
       "n": 50,
@@ -83,14 +83,14 @@
       "benign_changes": 0,
       "benign_sat": 0,
       "benign_unknown_fallback": 0,
-      "sec_closed_nohole": 1.766,
-      "sec_open_nohole": 1.858,
-      "sec_closed_holes": 1.736,
-      "sec_open_holes_rtlo": 1.683,
-      "ms_closed_nohole": 35.31,
-      "ms_open_nohole": 37.15,
-      "ms_closed_holes": 34.73,
-      "ms_open_holes_rtlo": 33.65
+      "sec_closed_nohole": 1.918,
+      "sec_open_nohole": 2.017,
+      "sec_closed_holes": 2.0,
+      "sec_open_holes_rtlo": 1.76,
+      "ms_closed_nohole": 38.35,
+      "ms_open_nohole": 40.34,
+      "ms_closed_holes": 40.0,
+      "ms_open_holes_rtlo": 35.2
     },
     "M3_mutable_array": {
       "n": 50,
@@ -111,14 +111,14 @@
       "benign_changes": 0,
       "benign_sat": 0,
       "benign_unknown_fallback": 0,
-      "sec_closed_nohole": 2.062,
-      "sec_open_nohole": 2.156,
-      "sec_closed_holes": 1.993,
-      "sec_open_holes_rtlo": 2.132,
-      "ms_closed_nohole": 41.24,
-      "ms_open_nohole": 43.12,
-      "ms_closed_holes": 39.86,
-      "ms_open_holes_rtlo": 42.64
+      "sec_closed_nohole": 2.258,
+      "sec_open_nohole": 2.378,
+      "sec_closed_holes": 2.275,
+      "sec_open_holes_rtlo": 1.81,
+      "ms_closed_nohole": 45.15,
+      "ms_open_nohole": 47.56,
+      "ms_closed_holes": 45.49,
+      "ms_open_holes_rtlo": 36.2
     },
     "M4a_upstream_shell": {
       "n": 50,
@@ -141,12 +141,12 @@
       "benign_unknown_fallback": 0,
       "sec_closed_nohole": 0.0,
       "sec_open_nohole": 0.0,
-      "sec_closed_holes": 1.519,
-      "sec_open_holes_rtlo": 1.737,
+      "sec_closed_holes": 1.7,
+      "sec_open_holes_rtlo": 1.723,
       "ms_closed_nohole": 0.0,
       "ms_open_nohole": 0.0,
-      "ms_closed_holes": 30.38,
-      "ms_open_holes_rtlo": 34.73
+      "ms_closed_holes": 34.01,
+      "ms_open_holes_rtlo": 34.46
     },
     "M4b_downstream_sink": {
       "n": 50,
@@ -169,12 +169,12 @@
       "benign_unknown_fallback": 0,
       "sec_closed_nohole": 0.0,
       "sec_open_nohole": 0.0,
-      "sec_closed_holes": 1.687,
-      "sec_open_holes_rtlo": 1.702,
+      "sec_closed_holes": 1.828,
+      "sec_open_holes_rtlo": 1.707,
       "ms_closed_nohole": 0.0,
       "ms_open_nohole": 0.0,
-      "ms_closed_holes": 33.74,
-      "ms_open_holes_rtlo": 34.04
+      "ms_closed_holes": 36.56,
+      "ms_open_holes_rtlo": 34.14
     }
   },
   "compile_timings": {
@@ -183,29 +183,29 @@
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.679,
-        "ms_per_file": 33.57
+        "seconds": 1.806,
+        "ms_per_file": 36.13
       },
       "M1_local_ssa": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.669,
-        "ms_per_file": 33.38
+        "seconds": 1.85,
+        "ms_per_file": 36.99
       },
       "M2_global_state": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.766,
-        "ms_per_file": 35.31
+        "seconds": 1.918,
+        "ms_per_file": 38.35
       },
       "M3_mutable_array": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 2.062,
-        "ms_per_file": 41.24
+        "seconds": 2.258,
+        "ms_per_file": 45.15
       },
       "M4a_upstream_shell": {
         "files": 0,
@@ -227,29 +227,29 @@
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.811,
-        "ms_per_file": 36.23
+        "seconds": 1.953,
+        "ms_per_file": 39.06
       },
       "M1_local_ssa": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.805,
-        "ms_per_file": 36.1
+        "seconds": 1.935,
+        "ms_per_file": 38.71
       },
       "M2_global_state": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.858,
-        "ms_per_file": 37.15
+        "seconds": 2.017,
+        "ms_per_file": 40.34
       },
       "M3_mutable_array": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 2.156,
-        "ms_per_file": 43.12
+        "seconds": 2.378,
+        "ms_per_file": 47.56
       },
       "M4a_upstream_shell": {
         "files": 0,
@@ -271,43 +271,43 @@
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.688,
-        "ms_per_file": 33.75
+        "seconds": 1.907,
+        "ms_per_file": 38.13
       },
       "M1_local_ssa": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.67,
-        "ms_per_file": 33.39
+        "seconds": 1.882,
+        "ms_per_file": 37.64
       },
       "M2_global_state": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.736,
-        "ms_per_file": 34.73
+        "seconds": 2.0,
+        "ms_per_file": 40.0
       },
       "M3_mutable_array": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.993,
-        "ms_per_file": 39.86
+        "seconds": 2.275,
+        "ms_per_file": 45.49
       },
       "M4a_upstream_shell": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.519,
-        "ms_per_file": 30.38
+        "seconds": 1.7,
+        "ms_per_file": 34.01
       },
       "M4b_downstream_sink": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.687,
-        "ms_per_file": 33.74
+        "seconds": 1.828,
+        "ms_per_file": 36.56
       }
     },
     "open_holes_rtlo": {
@@ -315,43 +315,43 @@
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.659,
-        "ms_per_file": 33.17
+        "seconds": 1.743,
+        "ms_per_file": 34.86
       },
       "M1_local_ssa": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.714,
-        "ms_per_file": 34.27
+        "seconds": 1.859,
+        "ms_per_file": 37.19
       },
       "M2_global_state": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.683,
-        "ms_per_file": 33.65
+        "seconds": 1.76,
+        "ms_per_file": 35.2
       },
       "M3_mutable_array": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 2.132,
-        "ms_per_file": 42.64
+        "seconds": 1.81,
+        "ms_per_file": 36.2
       },
       "M4a_upstream_shell": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.737,
-        "ms_per_file": 34.73
+        "seconds": 1.723,
+        "ms_per_file": 34.46
       },
       "M4b_downstream_sink": {
         "files": 50,
         "passed": 50,
         "failed": 0,
-        "seconds": 1.702,
-        "ms_per_file": 34.04
+        "seconds": 1.707,
+        "ms_per_file": 34.14
       }
     }
   },
@@ -360,29 +360,29 @@
       "count": 13,
       "median_open_nohole_nodes": 168,
       "median_rtlo_nodes": 57,
-      "open_nohole_seconds": 1.459,
-      "rtlo_seconds": 1.195
+      "open_nohole_seconds": 1.544,
+      "rtlo_seconds": 1.255
     },
     "128": {
       "count": 13,
       "median_open_nohole_nodes": 163,
       "median_rtlo_nodes": 50,
-      "open_nohole_seconds": 1.497,
-      "rtlo_seconds": 1.203
+      "open_nohole_seconds": 1.53,
+      "rtlo_seconds": 1.238
     },
     "512": {
       "count": 12,
       "median_open_nohole_nodes": 165.0,
       "median_rtlo_nodes": 58.5,
-      "open_nohole_seconds": 1.406,
-      "rtlo_seconds": 1.206
+      "open_nohole_seconds": 1.53,
+      "rtlo_seconds": 1.236
     },
     "1000": {
       "count": 12,
       "median_open_nohole_nodes": 161.5,
       "median_rtlo_nodes": 57.0,
-      "open_nohole_seconds": 1.43,
-      "rtlo_seconds": 1.189
+      "open_nohole_seconds": 1.485,
+      "rtlo_seconds": 1.218
     }
   },
   "totals": {

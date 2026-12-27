@@ -1,0 +1,26 @@
+1. published obligation: let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + s) <= 950); false => let r_2 = ?voucher(r_1, 50) in ((r_2 + s) <= 950)}
+2. value level, candidate discountV5, s = 30: no value (no case matches false)
+   residual with discountV5 bound, s = 30: let r_1 = stuck(false) in match (r_1 < 950) {true => ((r_1 + 30) <= 950); false => let r_2 = (r_1 - 50) in ((r_2 + 30) <= 950)}
+3. recorded run of the wrapping client: result true  environment facts: [('price', ('A',), 30), ('price', ('C',), 20), ('discount', (1000, 10), 900)]
+   residual (direct):       ((let p_1 = ?discount(1000, 10) in match (p_1 < 950) {true => p_1; false => (?voucher(p_1, 50) + stuck("W"))} + s) <= 950)
+   residual (continuation): let r_1 = ?discount(1000, 10) in match (r_1 < 950) {true => ((r_1 + s) <= 950); false => let r_2 = ?voucher(r_1, 50) in stuck("W")}
+   discountV1  with the recorded model: true                         with the real service: true
+   discountV2  with the recorded model: no value (no case matches "W") with the real service: false
+4. s = 50          test value: true
+4. s = 51          test value: false
+4. s = 100         test value: false
+4. s = 2147482747  test value: false
+4. s = 2147482748  test value: true
+4. s = 2147482879  test value: true
+5. source closure (price model bound): 42 nodes; direct residual: 16 nodes; continuation form: 22 nodes; specialization: 65 Reduce invocations
+   discountV1  answer at (1000, 10): 900   residual in s: ((900 + s) <= 950)     (20 steps)  Trick over 0..100: ('Cond', [(0, 50)]), true for 51 of 101; one table entry: 5 steps
+   discountV2  answer at (1000, 10): 990   residual in s: ((940 + s) <= 950)     (27 steps)  Trick over 0..100: ('Cond', [(0, 10)]), true for 11 of 101; one table entry: 5 steps
+   discountV3  answer at (1000, 10): 900   residual in s: ((900 + s) <= 950)     (20 steps)  Trick over 0..100: ('Cond', [(0, 50)]), true for 51 of 101; one table entry: 5 steps
+   discountV4  answer at (1000, 10): 1100  residual in s: ((1050 + s) <= 950)    (27 steps)  Trick over 0..100: ('Infeasible',), true for 0 of 101; one table entry: 5 steps
+6. continuation of ?discount(1000, 10):  r_1  =>  match (r_1 < 950) {true => ((r_1 + 30) <= 950); false => (((r_1 - 50) + 30) <= 950)}
+   The Trick over the answers 0..2000: ('Cond', [(0, 920), (950, 970)])  true for 942 of 2001
+   discountV1  answers 900   admissible: True
+   discountV2  answers 990   admissible: False
+   discountV3  answers 900   admissible: True
+   discountV4  answers 1100  admissible: False
+emitted to scala
