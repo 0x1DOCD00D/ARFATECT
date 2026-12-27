@@ -145,8 +145,6 @@ def main() -> int:
     version = get_version(scalac)
 
     for d in (GEN_VLP_DIR, GEN_TLP_DIR, RESULTS_DIR):
-        if d.exists():
-            shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
 
     print(f"Compiler: {version}")
