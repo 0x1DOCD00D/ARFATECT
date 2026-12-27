@@ -7,6 +7,7 @@ Automatically Rewriting Functional Applications with Type Entailment for Compile
 - `specializer/`: Reference Python implementation (`refspec.py`), randomized differential property tests (`selftest.py`, `cformcheck.py`), artifact exporter (`export_artifacts.py`), Scala 3 type-level emitters (`emit.py`, `emit_rd3.py`, `emit_3000_scala.py`), generated Scala 3 test suites (`scala/`), scaling benchmarks (`scale.py`, `scale2.py`), a 35-unit `sbt` incremental compilation project (`sbt/`), and all 3,000 synthesized programs as both structured artifacts and 3,000 standalone compilable Scala 3 `.scala` files (`artifacts/scala_3000/`), alongside 144,000 intermediate specialization records and verification outputs (`artifacts/`).
 - `census/`: Empirical Scala mutation and pure-core census across 169 public GitHub Scala repositories (`analyze_census.py`, `run_100plus_census.py`, `build_excel_report.py`), raw JSON/CSV results, and the multi-sheet analytical workbook (`ARFATECT_GitHub_Scala_Census_169_Repos.xlsx`).
 - `mutation_eval/`: Randomized Scala 3 mutation benchmark generator and evaluator (`generate_and_eval.py`) spanning 300 VLPs across six mutation strata (`M0` pure through `M4b` downstream imperative/concurrent sinks), 1,902 generated Scala 3 source files covering Closed/Open × No-Hole/With-Holes TLPs, behavior-preserving refactor and breaking-mutant probes, and verified `scalac` 3.10.1 / JVM results (`results/`).
+- `rd1_fuzzer/`: Expanded ARFATECT RD1 differential and boundary-variation compiler fuzzer (`run_rd1_fuzzer.py`) executing 2,506 checks across six bug-hunting families on Scala 3.10.1, 8 minimal standalone `-Wall -Werror` reproducers (`reproducers/Bug01_*.scala`–`Bug08_*.scala`) spanning 5 distinct compiler root causes, machine-readable results (`results/`), and the detailed technical report (`EXPERIMENTS_AND_BUGS.md`).
 
 ## Quick Start
 
@@ -39,6 +40,15 @@ python3 generate_and_eval.py 50 20261220 scalac scala
 ```
 
 See `mutation_eval/README.md` for strata definitions and `mutation_eval/results/report.txt` for measured results.
+
+### RD1 Differential & Boundary-Variation Compiler Fuzzer (Scala 3.10.1)
+
+```bash
+cd rd1_fuzzer
+python3 run_rd1_fuzzer.py --seed 42
+```
+
+See `rd1_fuzzer/EXPERIMENTS_AND_BUGS.md` for the full experimental methodology, root-cause taxonomy across 5 compiler mechanisms, and all 8 verified Scala 3.10.1 bugs.
 
 ## License
 
