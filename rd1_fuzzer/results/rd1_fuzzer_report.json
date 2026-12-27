@@ -1,0 +1,471 @@
+{
+  "compiler_version": "Scala compiler version 3.10.1 -- Copyright 2002-2026, LAMP/EPFL",
+  "seed": 42,
+  "total_fuzzer_checks": 2506,
+  "total_discrepancies": 522,
+  "total_fuzzer_elapsed_sec": 10.25,
+  "verified_bug_count": 8,
+  "distinct_root_cause_count": 5,
+  "distinct_root_causes": [
+    "RC1_OpsAnyNaN",
+    "RC2_TpdIsInstanceSingleton",
+    "RC3_NullSingletonDisjointness",
+    "RC4_InlinerConstantMatch",
+    "RC5_NamedTupleValidation"
+  ],
+  "families": [
+    {
+      "family": "F1_OpsDifferential",
+      "checks": 606,
+      "discrepancies": 15,
+      "bugs_triggered": [
+        "Bug01"
+      ],
+      "elapsed_sec": 1.74
+    },
+    {
+      "family": "F2_SingletonTypeTest",
+      "checks": 500,
+      "discrepancies": 241,
+      "bugs_triggered": [
+        "Bug02",
+        "Bug03",
+        "Bug04",
+        "Bug05"
+      ],
+      "elapsed_sec": 1.67
+    },
+    {
+      "family": "F3_NullAndDisjointness",
+      "checks": 200,
+      "discrepancies": 100,
+      "bugs_triggered": [
+        "Bug06"
+      ],
+      "elapsed_sec": 1.32
+    },
+    {
+      "family": "F4_BoundaryMetamorphic_K1_K4",
+      "checks": 600,
+      "discrepancies": 66,
+      "bugs_triggered": [
+        "Bug07"
+      ],
+      "elapsed_sec": 1.78
+    },
+    {
+      "family": "F5_TupleAndNamedTuple",
+      "checks": 450,
+      "discrepancies": 100,
+      "bugs_triggered": [
+        "Bug08"
+      ],
+      "elapsed_sec": 2.22
+    },
+    {
+      "family": "F6_GadtAndPolyStress",
+      "checks": 150,
+      "discrepancies": 0,
+      "bugs_triggered": [],
+      "elapsed_sec": 1.51
+    }
+  ],
+  "reproducers": [
+    {
+      "bug_id": "Bug01",
+      "root_cause_group": "RC1_OpsAnyNaN",
+      "title": "scala.compiletime.ops.any.== and != mis-reduce Double/Float NaN",
+      "file": "reproducers/Bug01_OpsAnyNaN.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "Double NaN == NaN: ops.any=true | finalVal=false | inlineIf=false | JVM=false\nDouble NaN != NaN: ops.any=false | JVM=true\nFloat  NaN == NaN: ops.any=true | JVM=false\nFloat  NaN != NaN: ops.any=false | JVM=true",
+          "stderr_head": ""
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug02",
+      "root_cause_group": "RC2_TpdIsInstanceSingleton",
+      "title": "Unsound generic & opaque singleton pattern matching (ClassCastException)",
+      "file": "reproducers/Bug02_GenericOpaqueSingletonSoundness.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [
+            "generic"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class scala.collection.immutable.Vector1 cannot be cast to class scala.collection.immutable.List (scala.collection.immutable.Vector1 and scala.collection.immutable.List are in unnamed module of loader 'app')\n\tat Bug02_GenericOpaqueSingletonSoundness$.main(Bug02_GenericOpaqueSingletonSoundness.scala:29)\n\tat Bug02_GenericOpaqueSingletonSoundness.main(Bug02_GenericOpaqueSingletonSoundness.scala)"
+        },
+        {
+          "args": [
+            "opaque"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class scala.collection.immutable.Vector1 cannot be cast to class scala.collection.immutable.List (scala.collection.immutable.Vector1 and scala.collection.immutable.List are in unnamed module of loader 'app')\n\tat Bug02_GenericOpaqueSingletonSoundness$.forgeOpaque(Bug02_GenericOpaqueSingletonSoundness.scala:20)\n\tat Bug02_GenericOpaqueSingletonSoundness$.main(Bug02_GenericOpaqueSingletonSoundness.scala:33)\n\tat Bug02_GenericOpaqueSingletonSoundness.main(Bug02_GenericOpaqueSingletonSoundness.scala)"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug03",
+      "root_cause_group": "RC2_TpdIsInstanceSingleton",
+      "title": "Cross-numeric literal singleton type patterns crash with ClassCastException",
+      "file": "reproducers/Bug03_CrossNumericSingletonCrash.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [
+            "isInstanceOf"
+          ],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "(1L: Any).isInstanceOf[1]   = true\n(1.0: Any).isInstanceOf[1]  = true\n(65: Any).isInstanceOf['A'] = true\n(BigInt(1): Any).isInstanceOf[1] = true",
+          "stderr_head": ""
+        },
+        {
+          "args": [
+            "pattern"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')\n\tat scala.runtime.BoxesRunTime.unboxToInt(BoxesRunTime.java:100)\n\tat Bug03_CrossNumericSingletonCrash$.classify(Bug03_CrossNumericSingletonCrash.scala:17)\n\tat Bug03_CrossNumericSingletonCrash$.main(Bug03_CrossNumericSingletonCrash.scala:36)"
+        },
+        {
+          "args": [
+            "matchtype"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Long cannot be cast to class java.lang.Integer (java.lang.Long and java.lang.Integer are in module java.base of loader 'bootstrap')\n\tat scala.runtime.BoxesRunTime.unboxToInt(BoxesRunTime.java:100)\n\tat Bug03_CrossNumericSingletonCrash$.depClassify(Bug03_CrossNumericSingletonCrash.scala:21)\n\tat Bug03_CrossNumericSingletonCrash$.main(Bug03_CrossNumericSingletonCrash.scala:39)"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug04",
+      "root_cause_group": "RC2_TpdIsInstanceSingleton",
+      "title": "Signed-zero (-0.0 / 0.0) match-type ClassCastException and +0.0 -> -0.0 sign flip",
+      "file": "reproducers/Bug04_SignedZeroMatchTypeSoundness.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [
+            "soundness"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')\n\tat Bug04_SignedZeroMatchTypeSoundness$.main(Bug04_SignedZeroMatchTypeSoundness.scala:26)\n\tat Bug04_SignedZeroMatchTypeSoundness.main(Bug04_SignedZeroMatchTypeSoundness.scala)"
+        },
+        {
+          "args": [
+            "signflip"
+          ],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "1.0 / z = Infinity, after matching `case x: -0.0`: 1.0 / x = -Infinity",
+          "stderr_head": ""
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug05",
+      "root_cause_group": "RC2_TpdIsInstanceSingleton",
+      "title": "NaN singleton match-type ClassCastException and non-reflexive isInstanceOf[NaND]",
+      "file": "reproducers/Bug05_NaNMatchTypeSoundness.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [
+            "reflexivity"
+          ],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "constValue[NaND].isInstanceOf[NaND] = false",
+          "stderr_head": ""
+        },
+        {
+          "args": [
+            "soundness"
+          ],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')\n\tat scala.runtime.BoxesRunTime.unboxToInt(BoxesRunTime.java:100)\n\tat Bug05_NaNMatchTypeSoundness$.main(Bug05_NaNMatchTypeSoundness.scala:33)\n\tat Bug05_NaNMatchTypeSoundness.main(Bug05_NaNMatchTypeSoundness.scala)"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug06",
+      "root_cause_group": "RC3_NullSingletonDisjointness",
+      "title": "Null-valued reference singletons violate SIP-56 match-type disjointness (ClassCastException)",
+      "file": "reproducers/Bug06_NullSingletonMatchTypeSoundness.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [],
+          "exit_code": 1,
+          "expected_exit_code": 1,
+          "matched_signature": true,
+          "stdout": "",
+          "stderr_head": "Exception in thread \"main\" java.lang.ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')\n\tat Bug06_NullSingletonMatchTypeSoundness$.main(Bug06_NullSingletonMatchTypeSoundness.scala:25)\n\tat Bug06_NullSingletonMatchTypeSoundness.main(Bug06_NullSingletonMatchTypeSoundness.scala)"
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug07",
+      "root_cause_group": "RC4_InlinerConstantMatch",
+      "title": "inline match diverges from runtime match on -0.0, NaN, and cross-numeric literals",
+      "file": "reproducers/Bug07_InlineMatchConstantDivergence.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "Zero(0.0):     inline=2 vs runtime=1\nNaN(0.0/0.0):  inline=1 vs runtime=2\nCross(1L):     inline=100 (int) vs runtime=int-1 (String)\nCross(65):     inline=3.14 (double) vs runtime=true (Boolean)",
+          "stderr_head": ""
+        }
+      ],
+      "verified": true
+    },
+    {
+      "bug_id": "Bug08",
+      "root_cause_group": "RC5_NamedTupleValidation",
+      "title": "NamedTuple accepts duplicate field names (select != pattern) and mismatched arity",
+      "file": "reproducers/Bug08_NamedTupleDuplicateAndArity.scala",
+      "wall_werror_rc": 0,
+      "wall_werror_warnings": 0,
+      "runs": [
+        {
+          "args": [],
+          "exit_code": 0,
+          "expected_exit_code": 0,
+          "matched_signature": true,
+          "stdout": "Duplicate field `a`: d.a=42 (int) vs pattern=hello (String) vs match=hello (String)\nMismatched arity reverse: orig=(a=42, b=hello) -> rev=(c=hello, b=42)",
+          "stderr_head": ""
+        }
+      ],
+      "verified": true
+    }
+  ],
+  "sample_hits_per_bug": {
+    "Bug01": [
+      {
+        "bug_id": "Bug01",
+        "check_name": "A.==[NaND1,NaND1]",
+        "tlp_or_inline": "true(Boolean)",
+        "vlp_or_expected": "false(Boolean)",
+        "family": "F1_OpsDifferential"
+      },
+      {
+        "bug_id": "Bug01",
+        "check_name": "A.!=[NaND1,NaND1]",
+        "tlp_or_inline": "false(Boolean)",
+        "vlp_or_expected": "true(Boolean)",
+        "family": "F1_OpsDifferential"
+      },
+      {
+        "bug_id": "Bug01",
+        "check_name": "A.==[NaND1,NaND2]",
+        "tlp_or_inline": "true(Boolean)",
+        "vlp_or_expected": "false(Boolean)",
+        "family": "F1_OpsDifferential"
+      }
+    ],
+    "Bug02": [
+      {
+        "bug_id": "Bug02",
+        "check_name": "gen_coerce_0",
+        "tlp_or_inline": "coerced $colon$colon as Inclusive",
+        "vlp_or_expected": "None (disjoint runtime classes)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug02",
+        "check_name": "gen_coerce_1",
+        "tlp_or_inline": "coerced Vector1 as $colon$colon",
+        "vlp_or_expected": "None (disjoint runtime classes)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug02",
+        "check_name": "gen_coerce_2",
+        "tlp_or_inline": "coerced $colon$colon as Inclusive",
+        "vlp_or_expected": "None (disjoint runtime classes)",
+        "family": "F2_SingletonTypeTest"
+      }
+    ],
+    "Bug03": [
+      {
+        "bug_id": "Bug03",
+        "check_name": "lit_pat_0_Double1_Long",
+        "tlp_or_inline": "ClassCastException: class java.lang.Long cannot be cast to class java.lang.Double (java.lang.Long and java.lang.Double are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "miss (no crash)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug03",
+        "check_name": "lit_pat_6_Long1_Double",
+        "tlp_or_inline": "ClassCastException: class java.lang.Double cannot be cast to class java.lang.Long (java.lang.Double and java.lang.Long are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "miss (no crash)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug03",
+        "check_name": "lit_pat_9_Int1_Byte",
+        "tlp_or_inline": "ClassCastException: class java.lang.Byte cannot be cast to class java.lang.Integer (java.lang.Byte and java.lang.Integer are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "miss (no crash)",
+        "family": "F2_SingletonTypeTest"
+      }
+    ],
+    "Bug04": [
+      {
+        "bug_id": "Bug04",
+        "check_name": "negzero_d_0",
+        "tlp_or_inline": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "String(zero)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug04",
+        "check_name": "negzero_f_1",
+        "tlp_or_inline": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "String(zero)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug04",
+        "check_name": "negzero_d_4",
+        "tlp_or_inline": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "String(zero)",
+        "family": "F2_SingletonTypeTest"
+      }
+    ],
+    "Bug05": [
+      {
+        "bug_id": "Bug05",
+        "check_name": "nan_match_d_0",
+        "tlp_or_inline": "ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "Int(42)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug05",
+        "check_name": "nan_match_f_0",
+        "tlp_or_inline": "ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "Int(42)",
+        "family": "F2_SingletonTypeTest"
+      },
+      {
+        "bug_id": "Bug05",
+        "check_name": "nan_match_d_1",
+        "tlp_or_inline": "ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "Int(42)",
+        "family": "F2_SingletonTypeTest"
+      }
+    ],
+    "Bug06": [
+      {
+        "bug_id": "Bug06",
+        "check_name": "null_sing_0",
+        "tlp_or_inline": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "type-safe match result",
+        "family": "F3_NullAndDisjointness"
+      },
+      {
+        "bug_id": "Bug06",
+        "check_name": "null_sing_1",
+        "tlp_or_inline": "ClassCastException: class java.lang.String cannot be cast to class java.lang.Integer (java.lang.String and java.lang.Integer are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "type-safe match result",
+        "family": "F3_NullAndDisjointness"
+      },
+      {
+        "bug_id": "Bug06",
+        "check_name": "null_sing_2",
+        "tlp_or_inline": "ClassCastException: class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+        "vlp_or_expected": "type-safe match result",
+        "family": "F3_NullAndDisjointness"
+      }
+    ],
+    "Bug07": [
+      {
+        "bug_id": "Bug07",
+        "check_name": "K4_zeroD_pos_0",
+        "tlp_or_inline": "2(Integer)",
+        "vlp_or_expected": "1(Integer)",
+        "family": "F4_BoundaryMetamorphic_K1_K4"
+      },
+      {
+        "bug_id": "Bug07",
+        "check_name": "K4_zeroF_pos_2",
+        "tlp_or_inline": "2(Integer)",
+        "vlp_or_expected": "1(Integer)",
+        "family": "F4_BoundaryMetamorphic_K1_K4"
+      },
+      {
+        "bug_id": "Bug07",
+        "check_name": "K4_nan_final_4",
+        "tlp_or_inline": "1(Integer)",
+        "vlp_or_expected": "2(Integer)",
+        "family": "F4_BoundaryMetamorphic_K1_K4"
+      }
+    ],
+    "Bug08": [
+      {
+        "bug_id": "Bug08",
+        "check_name": "nt_dup_0",
+        "tlp_or_inline": "select=86(Integer)",
+        "vlp_or_expected": "pattern=str_0(String)",
+        "family": "F5_TupleAndNamedTuple"
+      },
+      {
+        "bug_id": "Bug08",
+        "check_name": "nt_dup_1",
+        "tlp_or_inline": "select=-2(Integer)",
+        "vlp_or_expected": "pattern=str_1(String)",
+        "family": "F5_TupleAndNamedTuple"
+      },
+      {
+        "bug_id": "Bug08",
+        "check_name": "nt_dup_2",
+        "tlp_or_inline": "select=-11(Integer)",
+        "vlp_or_expected": "pattern=str_2(String)",
+        "family": "F5_TupleAndNamedTuple"
+      }
+    ]
+  }
+}

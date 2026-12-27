@@ -1,0 +1,15 @@
+package arfatect.mut.cnh.M2_global_state
+
+import scala.compiletime.ops.int.*
+import scala.compiletime.ops.any.{==, !=}
+import scala.compiletime.ops.boolean.{&&, ||, !}
+import arfatect.mut.common.*
+
+object MutProg0147_ClosedNoHole:
+  type LibV1[U <: Int] = ((SafeMod[((U * 2) + 3), 9] * 3) + (-1))
+  type StageA[X <: Int, G0 <: Int, G1 <: Int] <: St2[Int, Int, Int] = Tuple1[(G0 + X) * 3] match { case Tuple1[ng0] => ((ng0 > 10) match { case true => St2[(ng0 + (G1 + 2)) + 5, ng0, G1 + 2]; case false => St2[(ng0 + (G1 - 1)) + 5, ng0, G1 - 1] }) }
+  type StageB[V1 <: Int, K <: Int, G0 <: Int, G1 <: Int] <: St2[Int, Int, Int] = (K <= 0) match { case true => St2[(V1 + G0) - G1, G0, G1]; case false => StageB[V1 + 1, K - 1, G0 + 4, (G1 * 1) - 2] }
+  type PostState[M <: Int, Y <: Int, G0 <: Int, G1 <: Int] = (((M * 2) + ((G0 + M) + 2)) + ((G1 * 2) + Y)) + (Y * 2)
+  type MainOpen[X <: Int, Y <: Int] <: Int = StageA[X, (-5), (-5)] match { case St2[v1, g0a, g1a] => StageB[v1, 7, g0a, g1a] match { case St2[u, g0b, g1b] => PostState[LibV1[u], Y, g0b, g1b] } }
+  type MainClosed = MainOpen[8, 7]
+  val check0 = summon[MainClosed =:= 44]

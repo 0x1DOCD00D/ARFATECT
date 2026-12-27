@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Scala / sbt / scala-cli build metadata
+.bsp/
+.scala-build/
+.bloop/
+.metals/
